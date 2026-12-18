@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "patch_id": "rust-topbar-menu",
+  "version": "1.1.0",
+  "display_name": "Menu Rust · Jogo, Vídeo, Áudio e Sistema",
+  "status": "generator-source-preserved; generated-zip-not-provided",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+    "Makefile.switch": "2B98E35AC9A9CAF1599682EA6849698F74D10F92A221D8AD4DB6753FA21F0345"
+  },
+  "generator": {
+    "filename": "New-LostVikingsNXRustMenuPatch-v7.2.ps1",
+    "generator_version": "7.2",
+    "sha256": "F07D8A15A8F541CB01F22CD59A85CC966C92DD86BDB49FC788F3E820D3896CD4",
+    "sha256_encoding": "uppercase hexadecimal"
+  },
+  "generated_payload": {
+    "patch_id": "rust-topbar-menu",
+    "version": "1.1.0",
+    "files": [
+      {
+        "path": "src/sdl/v2_ui.cpp",
+        "action": "replace"
+      },
+      {
+        "path": "src/sdl/lvnx_rust_menu_ffi.h",
+        "action": "add"
+      },
+      {
+        "path": "src/sdl/lvnx-rust-menu.enabled",
+        "action": "add"
+      },
+      {
+        "path": "src/lvnx_rust_menu/Cargo.toml",
+        "action": "add"
+      },
+      {
+        "path": "src/lvnx_rust_menu/Cargo.lock",
+        "action": "add"
+      },
+      {
+        "path": "src/lvnx_rust_menu/src/lib.rs",
+        "action": "add"
+      }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "notes": [
+    "The uploaded artifact is the PowerShell patch generator, not the generated patch ZIP.",
+    "The generator compiles a Rust static library into a temporary directory and checks that it exists, but the library is not included in the generated ZIP.",
+    "The generated patch changes v2_ui.cpp and adds Rust FFI/source files; Makefile.switch is deliberately not modified or included.",
+    "A successful Rust static-library build does not establish that the final NRO links the library or that the menu works in-game.",
+    "The old C overlay is gated off by default but is not removed by this patch.",
+    "No NRO build or Eden runtime test is asserted by this catalog entry."
+  ]
+}
