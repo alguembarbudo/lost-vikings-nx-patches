@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "patch_id": "rust-topbar-menu",
+  "version": "1.5.0",
+  "display_name": "Menu Rust · Interface Viking 16-bit",
+  "status": "nro-built-and-linked-locally-with-local-multiplayer-1.1.0; eden-runtime-pending",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+    "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38"
+  },
+  "generated_payload": {
+    "patch_id": "rust-topbar-menu",
+    "version": "1.5.0",
+    "files": [
+      { "path": "src/sdl/v2_ui.cpp", "action": "replace" },
+      { "path": "src/sdl/lvnx_rust_menu_ffi.h", "action": "add" },
+      { "path": "src/sdl/lvnx-rust-menu.enabled", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.toml", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.lock", "action": "add" },
+      { "path": "src/lvnx_rust_menu/src/lib.rs", "action": "add" },
+      { "path": "src/sdl/v2_ui.h", "action": "replace" }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "changes_since": {
+    "version": "1.4.0",
+    "items": [
+      "Itens e título do painel desenhados em 2x (glifo 10x14, avanço 12 px) via um novo tipo de comando de texto (kind 2 = 1x), sem alterar a struct FFI.",
+      "Layout do painel refeito para 20 px por linha, caixa de seleção de 18 px, painel com 304 px de largura e altura 22 + linhas*20 + 12.",
+      "Abas, rodapé e dicas continuam em 1x; rótulo longo da opção 23 encurtado para caber em 2x."
+    ]
+  },
+  "validation": {
+    "nro_build": "PASS",
+    "nro_command": "make -j8 -f Makefile.switch NOGENCODE=1 switch-nogen",
+    "nro_sha256": "C4458182081EB9402B1B8C1C8C8A54973144C556D0008442BF1E6A671A1E865D",
+    "nro_size_bytes": 8921901,
+    "combined_with": "local-multiplayer 1.1.0",
+    "runtime_tested": false
+  },
+  "notes": [
+    "Derivado da 1.4.0; src/lvnx_rust_menu/src/lib.rs e src/sdl/v2_ui.cpp mudaram.",
+    "O texto 2x existe para sobreviver ao upscale bilinear/fracionário do presenter; abas e rodapé em 1x continuam suaves.",
+    "O build combinado com o multiplayer local 1.1.0 compilou e linkou; nenhum teste de runtime no Switch/Eden foi executado."
+  ],
+  "archive": {
+    "filename": "lost-vikings-rust-topbar-1.5.0-20261218.zip",
+    "sha256": "231602D7AF09E2B22F47CD3F34721811E061BD8C084BFC26D9A2146A7F823F81",
+    "size_bytes": 38569,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
+}

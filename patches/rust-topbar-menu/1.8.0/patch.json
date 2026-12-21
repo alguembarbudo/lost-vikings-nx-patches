@@ -1,0 +1,92 @@
+{
+    "schema_version": 1,
+    "patch_id": "rust-topbar-menu",
+    "version": "1.8.0",
+    "display_name": "Menu Rust · Interface Viking 16-bit",
+    "status": "nro-built-and-linked-locally-with-title-menu-settings-1.1.1; eden-runtime-pending",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "base_files": {
+        "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+        "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38",
+        "src/sdl/render_v2.cpp": "B6608903EB314CA1DA63538B5FD7F51714619CC103B97D334E67A07CD57D58CB"
+    },
+    "generated_payload": {
+        "patch_id": "rust-topbar-menu",
+        "version": "1.8.0",
+        "files": [
+            {
+                "path": "src/sdl/v2_ui.cpp",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/v2_ui.h",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/render_v2.cpp",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/lvnx_rust_menu_ffi.h",
+                "action": "add"
+            },
+            {
+                "path": "src/sdl/lvnx-rust-menu.enabled",
+                "action": "add"
+            },
+            {
+                "path": "src/sdl/lvnx_native_font.h",
+                "action": "add"
+            },
+            {
+                "path": "src/lvnx_rust_menu/Cargo.toml",
+                "action": "add"
+            },
+            {
+                "path": "src/lvnx_rust_menu/Cargo.lock",
+                "action": "add"
+            },
+            {
+                "path": "src/lvnx_rust_menu/src/lib.rs",
+                "action": "add"
+            }
+        ],
+        "makefile_modified": false,
+        "static_library_in_generated_zip": false
+    },
+    "changes_since": {
+        "version": "1.7.0",
+        "items": [
+            "Layout de título (FEATURE_TITLE, bit 16 das features): aberto a partir do menu do título, o menu desenha uma tela preta abaixo da logo (a logo original continua sendo desenhada pelo jogo), com a fileira de abas embaixo dela e a lista de opções no lugar do menu nativo.",
+            "O texto do layout de título usa a fonte 8x8 original do jogo (src/sdl/lvnx_native_font.h, gerada por generator/gen_native_font.py a partir do chunk 2 do DATA.DAT), não a fonte 5x7 do menu normal.",
+            "No modo título a aba JOGO mostra só as 6 opções de jogo (sem CONTINUAR / REINICIAR FASE) e B/L2 fecha o menu em um toque.",
+            "O modo é ativado pelo flag v2_ui_title_options_opened, escrito pelo title-menu-settings ao abrir; sem esse patch o menu é idêntico ao 1.7.0.",
+            "O código do idioma aparece em maiúsculas na opção IDIOMA JOGO (a fonte nativa não tem minúsculas)."
+        ]
+    },
+    "validation": {
+        "nro_build": "PASS",
+        "nro_command": "make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen",
+        "nro_sha256": "8091BB31C6CD5F7EEBE8923AB3C3C64AF8A262089DC526408A4A43C8193F3EAD",
+        "nro_size_bytes": 8917805,
+        "combined_with": "title-menu-settings 1.1.1",
+        "rust_compile": "PASS (cargo +nightly, target aarch64-nintendo-switch-freestanding, build-std core/compiler_builtins)",
+        "host_layout_check": "PASS no build host headless: o layout do título desenha a tela preta abaixo da logo, as abas e a lista com a fonte 8x8 nativa; SETTINGS abre o menu e a página de senha não abre",
+        "runtime_tested": false
+    },
+    "notes": [
+        "Mudanças em relação à 1.7.0: src/sdl/v2_ui.cpp, src/lvnx_rust_menu/src/lib.rs e o novo src/sdl/lvnx_native_font.h.",
+        "A fonte nativa é gerada do DATA.DAT do usuário por generator/gen_native_font.py; o header incluído é o resultado para o DATA.DAT original.",
+        "O layout do título usa as coordenadas nativas 320x240: a logo ocupa y 31..86 e o menu começa em y=88.",
+        "Nenhum teste de runtime no Switch/Eden foi executado."
+    ],
+    "archive": {
+        "filename": "lost-vikings-rust-topbar-1.8.0-20261219.zip",
+        "sha256": "BEADA0042009435485F91571F5C21C68C36D7294018C81BFA9375A6AD5577578",
+        "size_bytes": 67428,
+        "location": "local-downloads",
+        "payload_manifest_verified": true
+    }
+}

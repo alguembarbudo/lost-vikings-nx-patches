@@ -1,0 +1,50 @@
+{
+    "schema_version":  1,
+    "patch_id":  "rust-topbar-menu",
+    "version":  "1.3.0",
+    "display_name":  "Menu Rust - Interface Viking 16-bit",
+    "description":  "Corrige a opacidade no caminho flat (blend em software), preservando a opacidade configuravel e persistente da 1.2.0 e a correcao F8 da 1.1.1.",
+    "target_project_id":  "alguembarbudo/lost-vikings-nx",
+    "target_variant":  "unified",
+    "base_source_manifest_sha256":  "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities":  [
+
+                              ],
+    "files":  [
+                  {
+                      "path":  "src/sdl/v2_ui.cpp",
+                      "action":  "replace",
+                      "sha256":  "11aa18d3c9c0ce4de680ab63eb4a453fc3bdebc797a4b44f9926ed46e402b1ad"
+                  },
+                  {
+                      "path":  "src/sdl/lvnx_rust_menu_ffi.h",
+                      "action":  "add",
+                      "sha256":  "84be3a34934912bcdf0b9d6abb93aeaaa41089d064bb93d6309bc348efbf4259"
+                  },
+                  {
+                      "path":  "src/sdl/lvnx-rust-menu.enabled",
+                      "action":  "add",
+                      "sha256":  "b3b7781512ecd9994e828f8ea91a1372a18bdb33e13be076b8e5dad196f74a90"
+                  },
+                  {
+                      "path":  "src/lvnx_rust_menu/Cargo.toml",
+                      "action":  "add",
+                      "sha256":  "96513336d834211a9d4a07b0fd6fb3bdfd27dc5ca2cc1cde119d6c4144d81fbd"
+                  },
+                  {
+                      "path":  "src/lvnx_rust_menu/Cargo.lock",
+                      "action":  "add",
+                      "sha256":  "ea9cb373c980b234aae824c82870f7c49f878bdccd5c5f78bb0a0fd7bd71b59b"
+                  },
+                  {
+                      "path":  "src/lvnx_rust_menu/src/lib.rs",
+                      "action":  "add",
+                      "sha256":  "9d41c45afe66a8373b39a83a864b209d100f783660f406aaf72e0f46c0e9663a"
+                  },
+                  {
+                      "path":  "src/sdl/v2_ui.h",
+                      "action":  "replace",
+                      "sha256":  "1b3cf8a7a5f1842075963955422f1f88732de6e768a89dcdbb93222129bf5af8"
+                  }
+              ]
+}

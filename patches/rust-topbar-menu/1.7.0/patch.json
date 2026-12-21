@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "patch_id": "rust-topbar-menu",
+  "version": "1.7.0",
+  "display_name": "Menu Rust · Interface Viking 16-bit",
+  "status": "nro-built-and-linked-locally-with-local-multiplayer-1.1.0; eden-runtime-pending",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+    "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38",
+    "src/sdl/render_v2.cpp": "B6608903EB314CA1DA63538B5FD7F51714619CC103B97D334E67A07CD57D58CB"
+  },
+  "generated_payload": {
+    "patch_id": "rust-topbar-menu",
+    "version": "1.7.0",
+    "files": [
+      { "path": "src/sdl/v2_ui.cpp", "action": "replace" },
+      { "path": "src/sdl/v2_ui.h", "action": "replace" },
+      { "path": "src/sdl/render_v2.cpp", "action": "replace" },
+      { "path": "src/sdl/lvnx_rust_menu_ffi.h", "action": "add" },
+      { "path": "src/sdl/lvnx-rust-menu.enabled", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.toml", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.lock", "action": "add" },
+      { "path": "src/lvnx_rust_menu/src/lib.rs", "action": "add" }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "changes_since": {
+    "version": "1.6.0",
+    "items": [
+      "Buffer de áudio padrão do Switch passa de 512 para 1024 frames (23 ms): 512 sofria underrun no hardware real. O menu continua permitindo 256/512/1024, aplicado no próximo start.",
+      "A mudança fica neste patch de UI (v2_ui.h), não no multiplayer; builds de host continuam em 512."
+    ]
+  },
+  "validation": {
+    "nro_build": "PASS",
+    "nro_command": "make -j8 -f Makefile.switch NOGENCODE=1 switch-nogen",
+    "nro_sha256": "602AB2F5C55E45C82A7ED85D034A5B0525AA1CE13B11913CCC29EB70641342BA",
+    "nro_size_bytes": 8925997,
+    "combined_with": "local-multiplayer 1.1.0",
+    "combine_check": "merge de v2_ui.h (rust-topbar-menu 1.7.0 + local-multiplayer 1.1.0) sobre a origem 9FDA reproduz byte a byte o header compilado",
+    "runtime_tested": false
+  },
+  "notes": [
+    "Só src/sdl/v2_ui.h mudou em relação à 1.6.0.",
+    "O NRO foi construído na mesma árvore combinada validada para a 1.6.0; a mudança é apenas o default do buffer.",
+    "A combinação com title-menu-settings continua limitada pelo teto de merge do Builder no v2_vm.cpp.",
+    "Nenhum teste de runtime no Switch/Eden foi executado."
+  ],
+  "archive": {
+    "filename": "lost-vikings-rust-topbar-1.7.0-20261218.zip",
+    "sha256": "4A957E2C03536265B2D3F1701FE49BEE2589F0F7991307B32449C2F992CCE0D8",
+    "size_bytes": 64712,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
+}

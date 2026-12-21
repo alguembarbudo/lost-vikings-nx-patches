@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "patch_id": "rust-topbar-menu",
+  "version": "1.3.0",
+  "display_name": "Menu Rust · Interface Viking 16-bit",
+  "status": "nro-built-and-linked-locally-with-local-multiplayer-1.1.0; eden-runtime-pending",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+    "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38"
+  },
+  "generated_payload": {
+    "patch_id": "rust-topbar-menu",
+    "version": "1.3.0",
+    "files": [
+      { "path": "src/sdl/v2_ui.cpp", "action": "replace" },
+      { "path": "src/sdl/lvnx_rust_menu_ffi.h", "action": "add" },
+      { "path": "src/sdl/lvnx-rust-menu.enabled", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.toml", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.lock", "action": "add" },
+      { "path": "src/lvnx_rust_menu/src/lib.rs", "action": "add" },
+      { "path": "src/sdl/v2_ui.h", "action": "replace" }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "changes_since": {
+    "version": "1.2.0",
+    "items": [
+      "A opacidade do menu (MENU OPACITY, opção 25) agora tem efeito no caminho flat de render: os comandos de retângulo com alpha < 255 são compostos em software sobre o frame do jogo em vez de sobrescrever o pixel.",
+      "No caminho subpixel (overlay em textura com SDL_BLENDMODE_BLEND) o comportamento não muda: o alpha continua sendo aplicado pela GPU."
+    ]
+  },
+  "validation": {
+    "nro_build": "PASS",
+    "nro_command": "make -j8 -f Makefile.switch NOGENCODE=1 switch-nogen",
+    "nro_sha256": "B8CA786AAEF8227D1503E84A002765CF4309CE183D1F6E59413C3851C8B6023F",
+    "nro_size_bytes": 8921901,
+    "combined_with": "local-multiplayer 1.1.0",
+    "combine_check": "git merge-file dos dois payloads sobre a origem 9FDA reproduz byte a byte o v2_ui.cpp e o v2_ui.h compilados",
+    "runtime_tested": false
+  },
+  "notes": [
+    "Derivado do payload 1.2.0 entregue em lost-vikings-rust-topbar-1.2.0-20261218-155948.zip; apenas src/sdl/v2_ui.cpp mudou.",
+    "O menu Rust já escalava o alpha dos retângulos pela opacidade (bits 8-15 de FEATURES); o defeito era o C++ gravar o pixel direto no caminho flat.",
+    "Textos permanecem opacos por desenho: a opacidade afeta a moldura/fundo, não os rótulos.",
+    "O build combinado com o multiplayer local 1.1.0 compilou e linkou (NRO de 8.921.901 bytes); nenhum teste de runtime no Switch/Eden foi executado.",
+    "1.2.0 não está registrada neste catálogo; a 1.3.0 é a versão que corrige a opacidade."
+  ],
+  "archive": {
+    "filename": "lost-vikings-rust-topbar-1.3.0-20261218.zip",
+    "sha256": "682AB07BA638AD7D2D1B3CF3D44051784D49BDB30673ADB39D9DFB82F2B491D7",
+    "size_bytes": 36718,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
+}

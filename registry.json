@@ -1,11 +1,29 @@
-{
-  "schema_version": 1,
-  "patches": [
-    {
-      "id": "rust-topbar-menu",
-      "latest_version": "1.1.0",
-      "path": "patches/rust-topbar-menu/1.1.0/patch.json",
-      "status": "generator-source-preserved; generated-zip-not-provided"
-    }
-  ]
+﻿{
+    "schema_version": 1,
+    "patches": [
+        {
+            "id": "rust-topbar-menu",
+            "latest_version": "1.8.1",
+            "path": "patches/rust-topbar-menu/1.8.1/patch.json",
+            "status": "nro-built-and-linked-locally; eden-runtime-pending"
+        },
+        {
+            "id": "sameboy-default-gb-silent",
+            "latest_version": "1.1.0",
+            "path": "patches/sameboy-default-gb-silent/1.1.0/patch.json",
+            "status": "generated-zip-verified-locally"
+        },
+        {
+            "id": "local-multiplayer",
+            "latest_version": "1.1.0",
+            "path": "patches/local-multiplayer/1.1.0/patch.json",
+            "status": "merge-with-rust-menu-1.2.0-clean; eden-runtime-pending"
+        },
+        {
+            "id": "title-menu-settings",
+            "latest_version": "1.1.2",
+            "path": "patches/title-menu-settings/1.1.2/patch.json",
+            "status": "standalone-applicable; host-validated; nro-built-and-linked-locally; eden-runtime-pending"
+        }
+    ]
 }

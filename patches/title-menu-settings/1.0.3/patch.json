@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "patch_id": "title-menu-settings",
+  "version": "1.0.3",
+  "display_name": "Menu do título · SETTINGS no lugar de PASSWORD",
+  "status": "standalone-applicable; nro-built-and-linked-locally; eden-runtime-pending",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_vm.cpp": "09ED436633DF357A2B3CE51D9A7722D99C3F7B252190B48CFC07F6BB90868145"
+  },
+  "generated_payload": {
+    "patch_id": "title-menu-settings",
+    "version": "1.0.3",
+    "files": [
+      { "path": "src/sdl/v2_vm.cpp", "action": "replace" }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "dependencies": {
+    "hard": [],
+    "runtime": ["rust-topbar-menu"]
+  },
+  "changes_since": {
+    "version": "1.0.2",
+    "items": [
+      "Regenerado a partir da origem-base pura (não da árvore combinada): a 1.0.2 carregava junto o código de co-op e do menu Rust e falhava o build quando aplicada sozinha.",
+      "Todo o redirecionamento é guardado por LVNX_RUST_MENU_PATCH; sem o menu Rust o patch compila e não altera o fluxo de senha."
+    ]
+  },
+  "validation": {
+    "standalone_build": "PASS (sem outros patches, NRO 8.901.421 bytes)",
+    "with_rust_menu_1_7_0_build": "PASS (NRO 8.901.421 bytes, SHA 28BA70B16F6D56480AF07DE432490F02431F1C3B0636D2395B6F6E394F58F153)",
+    "merged_with_local_multiplayer_1_1_0_build": "PASS (NRO 8.925.997 bytes, SHA 3155F07474A82ED352943C22FB6C43CAF41DC4DA2417227801A795E6A1C4E192)",
+    "merge_check": "git merge-file de title-menu-settings 1.0.3 + local-multiplayer 1.1.0 sobre a origem 9FDA reproduz byte a byte o v2_vm.cpp da árvore combinada",
+    "runtime_tested": false
+  },
+  "notes": [
+    "O rótulo SETTINGS é compartilhado com o cabeçalho da página de senha (mesma string).",
+    "A página de senha é interceptada no gate v2_pw_gate_1041c (ESC), não na op_D2.",
+    "Se o menu não abrir, o log TITLE_MENU: SETTINGS opened the menu (pw gate) indica se o gate foi alcançado.",
+    "Nenhum teste de runtime no Switch/Eden foi executado."
+  ],
+  "archive": {
+    "filename": "lost-vikings-title-menu-settings-1.0.3-20261218.zip",
+    "sha256": "E03CE154FADCAB4CB7BED350E6FC2BE3AC08C189EA895619F658E8B60638C398",
+    "size_bytes": 372513,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
+}

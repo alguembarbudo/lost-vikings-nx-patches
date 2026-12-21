@@ -3,7 +3,7 @@
   "patch_id": "rust-topbar-menu",
   "version": "1.1.0",
   "display_name": "Menu Rust · Jogo, Vídeo, Áudio e Sistema",
-  "status": "generator-source-preserved; generated-zip-not-provided",
+  "status": "generated-zip-verified-locally; full-nro-link-pending",
   "target_project_id": "alguembarbudo/lost-vikings-nx",
   "target_variant": "unified",
   "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
@@ -56,5 +56,12 @@
     "A successful Rust static-library build does not establish that the final NRO links the library or that the menu works in-game.",
     "The old C overlay is gated off by default but is not removed by this patch.",
     "No NRO build or Eden runtime test is asserted by this catalog entry."
-  ]
+  ],
+  "archive": {
+    "filename": "lost-vikings-rust-topbar-1.1.0-20261218-085156.zip",
+    "sha256": "15E703206EE666D920ED13BCDA4EBA58DBA4A26F5B6264C395BE122D8FA8BA0B",
+    "size_bytes": 32243,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
 }

@@ -1,0 +1,18 @@
+{
+    "schema_version": 1,
+    "patch_id": "title-menu-settings",
+    "version": "1.1.2",
+    "display_name": "Menu do título - SETTINGS abre o menu do port",
+    "description": "Renomeia PASSWORD para SETTINGS e redireciona a selecao de SETTINGS para o menu do port em vez da pagina nativa de senha; o script nativo fica parado enquanto o menu esta aberto.",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities": [],
+    "files": [
+        {
+            "path": "src/sdl/v2_vm.cpp",
+            "action": "replace",
+            "sha256": "23B3EDF3263A8E061A7EEACBD2C140FEB2000DE9030C085825A682FB69598041"
+        }
+    ]
+}

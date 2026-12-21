@@ -1,0 +1,68 @@
+{
+    "schema_version": 1,
+    "patch_id": "rust-topbar-menu",
+    "version": "1.8.1",
+    "display_name": "Menu Rust - Interface Viking 16-bit",
+    "description": "Layout de titulo no estilo do menu principal: logo original preservada, fundo preto, a aba aberta com < > e as opcoes abaixo na fonte 8x8 original do jogo.",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities": [],
+    "files": [
+        {
+            "path": "src/lvnx_rust_menu/Cargo.lock",
+            "action": "add",
+            "sha256": "EA9CB373C980B234AAE824C82870F7C49F878BDCCD5C5F78BB0A0FD7BD71B59B"
+        },
+        {
+            "path": "src/lvnx_rust_menu/Cargo.toml",
+            "action": "add",
+            "sha256": "96513336D834211A9D4A07B0FD6FB3BDFD27DC5CA2CC1CDE119D6C4144D81FBD"
+        },
+        {
+            "path": "src/lvnx_rust_menu/src/lib.rs",
+            "action": "add",
+            "sha256": "04B492014B67630B0B2614A32A704C1988F30D0BCE14C0693AC7805B1EA7F1A9"
+        },
+        {
+            "path": "src/sdl/lvnx-rust-menu.enabled",
+            "action": "add",
+            "sha256": "B3B7781512ECD9994E828F8EA91A1372A18BDB33E13BE076B8E5DAD196F74A90"
+        },
+        {
+            "path": "src/sdl/lvnx_native_font.h",
+            "action": "add",
+            "sha256": "2EB609907BF8E0C1BC55F4CBDEF02FFB135A90312EBF791518E21B4D843A2DF6"
+        },
+        {
+            "path": "src/sdl/lvnx_rust_menu_ffi.h",
+            "action": "add",
+            "sha256": "84BE3A34934912BCDF0B9D6ABB93AEAAA41089D064BB93D6309BC348EFBF4259"
+        },
+        {
+            "path": "src/sdl/lvnx_title_logo.h",
+            "action": "add",
+            "sha256": "840232F6AE55D268EFE28F5D5B8B347A01E8EB398272B8BE9AD31E6C10A5129B"
+        },
+        {
+            "path": "src/sdl/lvnx_title_marker.h",
+            "action": "add",
+            "sha256": "81F9CB86781876DA24691B333C5A65C215D8AA85C9703FBCF97003E9695D078E"
+        },
+        {
+            "path": "src/sdl/render_v2.cpp",
+            "action": "replace",
+            "sha256": "E4C9E13781AF54193B7C6345EC734FA370044BA48491311BA537C5569F79607B"
+        },
+        {
+            "path": "src/sdl/v2_ui.cpp",
+            "action": "replace",
+            "sha256": "A28F5E9D52BBB8E651FF031EF3E879F54BC68BD6146A254FC1F639E8767D1AA9"
+        },
+        {
+            "path": "src/sdl/v2_ui.h",
+            "action": "replace",
+            "sha256": "06CEA62DD0F4ED5A38E658423052061EA9AD968A7CA07563D19A4600080EA0E8"
+        }
+    ]
+}

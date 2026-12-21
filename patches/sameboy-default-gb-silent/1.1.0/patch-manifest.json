@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "patch_id": "sameboy-default-gb-silent",
+  "version": "1.1.0",
+  "display_name": "SameBoy default.gb sem aviso",
+  "description": "Carrega somente default.gb, sem fallback Mario/toast e sem exigir o sentinel nativo de titulo.",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "private",
+  "base_source_manifest_sha256": "B30ADA62CC243D542B08A02D2362580867D1A1FABCEA6E364C0FF4EA9632F8E5",
+  "required_capabilities": [
+    "sameboy",
+    "mgba"
+  ],
+  "files": [
+    {
+      "path": "src/sdl/v2_ui.cpp",
+      "action": "replace",
+      "sha256": "40F02605B013897CF9D0EB7ED11163D406F75B919159E4E3311F5670EBB45DD0"
+    }
+  ]
+}

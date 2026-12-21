@@ -1,0 +1,20 @@
+{
+    "schema_version":  1,
+    "patch_id":  "title-menu-settings",
+    "version":  "1.0.2",
+    "display_name":  "Menu do titulo - SETTINGS no lugar de PASSWORD",
+    "description":  "Renomeia PASSWORD para SETTINGS e substitui a pagina de senha do titulo pelo menu Rust, interceptando o gate da sub_1041c.",
+    "target_project_id":  "alguembarbudo/lost-vikings-nx",
+    "target_variant":  "unified",
+    "base_source_manifest_sha256":  "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities":  [
+
+                              ],
+    "files":  [
+                  {
+                      "path":  "src/sdl/v2_vm.cpp",
+                      "action":  "replace",
+                      "sha256":  "aaa2f3cedba8f96786ece5f61ce01930ac7d9078f373d0bc89210976f45568e7"
+                  }
+              ]
+}

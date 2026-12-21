@@ -1,0 +1,45 @@
+{
+    "schema_version":  1,
+    "patch_id":  "local-multiplayer",
+    "version":  "1.1.0",
+    "display_name":  "Multiplayer local - Co-op 2-3 jogadores + hot-join",
+    "description":  "Co-op local 2-3 jogadores com hot-join por input real, split-screen de 2 jogadores e contagem ajustavel durante o jogo.",
+    "target_project_id":  "alguembarbudo/lost-vikings-nx",
+    "target_variant":  "unified",
+    "base_source_manifest_sha256":  "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities":  [
+                                  "local_coop_players_3"
+                              ],
+    "files":  [
+                  {
+                      "path":  "src/sdl/v2_coop.cpp",
+                      "action":  "replace",
+                      "sha256":  "6879c276f420d6a0dc3dd9cb58fcaa444e9df74288705b1172746eb5a32cf521"
+                  },
+                  {
+                      "path":  "src/sdl/v2_coop.h",
+                      "action":  "replace",
+                      "sha256":  "702c6ad794ec3a2bef3f10a5bf8ed3a3626c78c5652ba58900b9bf9f27e7ca28"
+                  },
+                  {
+                      "path":  "src/sdl/v2_ui.cpp",
+                      "action":  "replace",
+                      "sha256":  "e10bb224f43330caa20890dfa6401a41fcc9dff889a5b821c642e53b4b933170"
+                  },
+                  {
+                      "path":  "src/sdl/v2_ui.h",
+                      "action":  "replace",
+                      "sha256":  "cdbedeeab71ee97932b322239b14817420ca6f8afc252c69c6cfb6813089d23f"
+                  },
+                  {
+                      "path":  "src/sdl/v2_vm.cpp",
+                      "action":  "replace",
+                      "sha256":  "0d158ec51791a59887dfee36b294aa65a3fa7e37906f4d86c2b2550e61df8494"
+                  },
+                  {
+                      "path":  "src/sdl/lvnx-multiplayer.enabled",
+                      "action":  "add",
+                      "sha256":  "d10448b26b40bbd47e6396aa7baf23800651a883bd16cedecfd3b2b240a24810"
+                  }
+              ]
+}

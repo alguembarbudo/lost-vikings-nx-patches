@@ -1,0 +1,108 @@
+{
+    "schema_version": 1,
+    "patch_id": "rust-topbar-menu",
+    "version": "1.8.1",
+    "display_name": "Menu Rust · Interface Viking 16-bit",
+    "status": "nro-built-and-linked-locally-with-title-menu-settings-1.1.2; eden-runtime-pending",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "base_files": {
+        "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+        "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38",
+        "src/sdl/render_v2.cpp": "B6608903EB314CA1DA63538B5FD7F51714619CC103B97D334E67A07CD57D58CB"
+    },
+    "generated_payload": {
+        "patch_id": "rust-topbar-menu",
+        "version": "1.8.1",
+        "files": [
+            {
+                "path": "src/sdl/v2_ui.cpp",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/v2_ui.h",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/render_v2.cpp",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/lvnx_rust_menu_ffi.h",
+                "action": "add"
+            },
+            {
+                "path": "src/sdl/lvnx-rust-menu.enabled",
+                "action": "add"
+            },
+            {
+                "path": "src/sdl/lvnx_native_font.h",
+                "action": "add"
+            },
+            {
+                "path": "src/sdl/lvnx_title_marker.h",
+                "action": "add"
+            },
+            {
+                "path": "src/sdl/lvnx_title_logo.h",
+                "action": "add"
+            },
+            {
+                "path": "src/lvnx_rust_menu/Cargo.toml",
+                "action": "add"
+            },
+            {
+                "path": "src/lvnx_rust_menu/Cargo.lock",
+                "action": "add"
+            },
+            {
+                "path": "src/lvnx_rust_menu/src/lib.rs",
+                "action": "add"
+            }
+        ],
+        "makefile_modified": false,
+        "static_library_in_generated_zip": false
+    },
+    "changes_since": {
+        "version": "1.8.0",
+        "items": [
+            "Texto do modo título na fonte 8x8 original do jogo (src/sdl/lvnx_native_font.h, gerada por generator/gen_native_font.py a partir do chunk 2 do DATA.DAT), no lugar da fonte 5x7.",
+            "Cabeçalho '< ABA >' com as setas indicando L/R, em vez da fileira com as 5 abas; a lista é centralizada na tela pelo item mais largo.",
+            "Cursor = cabeça do viking original (3 variantes: Erik, Baleog e Olaf, src/sdl/lvnx_title_marker.h); a cabeça mostrada é a do jogador que está usando o menu, piscando como no jogo.",
+            "Esquerda/direita alteram a opção selecionada em vez de trocar de aba quando ela é ajustável; para itens só clicáveis ou estáticos continuam trocando de aba.",
+            "Nova opção CURSOR INVENTARIO < ORIGINAL | MOUSE > (aba SISTEMA, id 26): no modo MOUSE o analógico direito move um ponteiro livre no inventário, desenhado com a cabeça do viking, e a seleção do jogo persegue o ponteiro pelo mesmo canal de bordas do d-pad.",
+            "SUBPIXEL agora é ajustável: o id 21 ficava fora da faixa de ações do menu (1..20), então A/R2 não faziam nada nele. Com o cfg explícito, o valor também sobrevive ao boot no Switch (o padrão do console continua NO).",
+            "Com o menu aberto pelo título, A também confirma (além do R2) e B fecha.",
+            "Os cursores usam só as cabeças dos vikings (sem mão ou espada); no inventário o ponteiro é a metade do tamanho (9x9).",
+            "Menu separado por contexto: no título aparecem todas as configurações (GAME com as opções do mundo, VIDEO, AUDIO, SISTEMA, PATCH) e durante o jogo só o menu rápido JOGO (CONTINUAR, REINICIAR FASE, TELA DIVIDIDA, ESTATÍSTICAS, ATRASO DE QUADRO), sem repetir opções. A opção TECLAS 1/2/3 saiu do menu.",
+            "No título o jogo é congelado enquanto o menu está aberto (o demo automático não roda atrás) e a tela é preta fullscreen com a logo original desenhada pelo port, então só o som continua.",
+            "Cinco cabeças de cursor: Erik, Baleog e Olaf (retratos do HUD) e Fang e Scorch (sheets do LV2 SNES, reduzidos à metade). Nova opção CURSOR VIKING < AUTO | ERIK | BALEOG | OLAF | FANG | SCORCH > (aba SISTEMA, id 27): AUTO segue o jogador que navega; os demais fixam a cabeça no cursor do título e no ponteiro do inventário.",
+            "Esquema de controles do menu: esquerda/direita voltam a trocar de aba; L2/R2 alteram a opção destacada (R2 clica quando ela não é ajustável); A clica; B volta.",
+            "O layout de título é decidido por v2_ui_title_screen_active (nível 0x26, via title-menu-settings 1.1.2) em vez do flag v2_ui_title_options_opened: não pode mais aparecer sobre uma fase."
+        ]
+    },
+    "validation": {
+        "nro_build": "PASS",
+        "nro_command": "make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen",
+        "nro_sha256": "7B6F2F02A488E2F997423615872D136174E1D9F1771526A67757D68B15FC67D1",
+        "nro_size_bytes": 8934189,
+        "combined_with": "title-menu-settings 1.1.2",
+        "rust_compile": "PASS (cargo +nightly, target aarch64-nintendo-switch-freestanding, build-std core/compiler_builtins)",
+        "host_layout_check": "PASS no build host headless: o layout do título desenha a tela preta abaixo da logo, '< ABA >' e a lista com a fonte 8x8 nativa; SETTINGS abre o menu e a página de senha não abre",
+        "runtime_tested": false
+    },
+    "notes": [
+        "Mudanças em relação à 1.8.0: src/sdl/v2_ui.cpp, src/lvnx_rust_menu/src/lib.rs e os novos headers src/sdl/lvnx_native_font.h e src/sdl/lvnx_title_marker.h.",
+        "A fonte nativa é gerada do DATA.DAT do usuário por generator/gen_native_font.py; o header incluído é o resultado para o DATA.DAT original.",
+        "O cursor usa as cabeças dos três vikings extraídas dos retratos do HUD original; a do jogador que navega é escolhida por v2_coop_pad_player_index.",
+        "Nenhum teste de runtime no Switch/Eden foi executado."
+    ],
+    "archive": {
+        "filename": "lost-vikings-rust-topbar-1.8.1-20261219.zip",
+        "sha256": "8667835608B85E49E81A1B102805196A9F92D0D6111FBBC65B5DF038C86094DB",
+        "size_bytes": 77842,
+        "location": "local-downloads",
+        "payload_manifest_verified": true
+    }
+}

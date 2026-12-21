@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "patch_id": "title-menu-settings",
+  "version": "1.0.2",
+  "display_name": "Menu do título · SETTINGS no lugar de PASSWORD",
+  "status": "nro-built-and-linked-locally; eden-runtime-pending",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_vm.cpp": "09ED436633DF357A2B3CE51D9A7722D99C3F7B252190B48CFC07F6BB90868145"
+  },
+  "generated_payload": {
+    "patch_id": "title-menu-settings",
+    "version": "1.0.2",
+    "files": [
+      { "path": "src/sdl/v2_vm.cpp", "action": "replace" }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "dependencies": {
+    "hard": [],
+    "runtime": ["rust-topbar-menu"]
+  },
+  "changes_since": {
+    "version": "1.0.1",
+    "items": [
+      "A página de senha não é aberta pela op_D2 e sim pelo gate v2_pw_gate_1041c (ESC, viking ativo, sem bits de transição, cmd buffer vazio): o redirecionamento op_D2 foi removido.",
+      "No ponto do gate, quando o rótulo SETTINGS está ativo e o nível é o título (0x27), o menu Rust é aberto e o loop nativo da senha não roda."
+    ]
+  },
+  "validation": {
+    "nro_build": "PASS",
+    "nro_command": "make -j8 -f Makefile.switch NOGENCODE=1 switch-nogen",
+    "nro_sha256": "C5FFBF7FD1DEF4CDA30C092D5E94BD1AF1510E8175108612EA0AAEBDD96E1EE6",
+    "nro_size_bytes": 8925997,
+    "combined_with": ["local-multiplayer 1.1.0", "rust-topbar-menu 1.7.0"],
+    "combine_check": "git merge-file de title-menu-settings 1.0.2 + local-multiplayer 1.1.0 sobre a origem 9FDA reproduz byte a byte o v2_vm.cpp compilado",
+    "runtime_tested": false
+  },
+  "notes": [
+    "O rótulo SETTINGS é compartilhado com o cabeçalho da página de senha (mesma string): por isso a 1.0.1 aparecia nos dois lugares.",
+    "Se o menu não abrir, o log TITLE_MENU: SETTINGS opened the menu (pw gate) indica se o gate foi alcançado.",
+    "Nenhum teste de runtime no Switch/Eden foi executado."
+  ],
+  "archive": {
+    "filename": "lost-vikings-title-menu-settings-1.0.2-20261218.zip",
+    "sha256": "846556897ACA667BA940B0262D2EB84277F6AB755F0BD7167E7554689D9A4C06",
+    "size_bytes": 376198,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+    "schema_version": 1,
+    "patch_id": "title-menu-settings",
+    "version": "1.1.0",
+    "display_name": "Menu do título · SETTINGS abre o menu do port",
+    "status": "standalone-applicable; host-validated; nro-built-and-linked-locally; eden-runtime-pending",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "base_files": {
+        "src/sdl/v2_vm.cpp": "09ED436633DF357A2B3CE51D9A7722D99C3F7B252190B48CFC07F6BB90868145"
+    },
+    "generated_payload": {
+        "patch_id": "title-menu-settings",
+        "version": "1.1.0",
+        "files": [
+            {
+                "path": "src/sdl/v2_vm.cpp",
+                "action": "replace"
+            }
+        ],
+        "makefile_modified": false,
+        "static_library_in_generated_zip": false
+    },
+    "dependencies": {
+        "hard": [],
+        "runtime": [
+            "rust-topbar-menu"
+        ]
+    },
+    "changes_since": {
+        "version": "1.0.3",
+        "items": [
+            "O menu do título é o nível 0x26 (0x27 é a tela do logo Interplay, 0x28 um cartão sem imagem), não 0x27: a condição de nível do relabel agora cobre 0x26 e 0x27.",
+            "A seleção de SETTINGS é interceptada no ponto real: cursor do menu em DS:0x794 (Y 8.8: 0x8C00/0x9C00/0xAC00) + linhas 0x0E/0x12 do grid de glifos (DS:0x956C) preenchidas. O RETURN é retirado dos dois canais ([28C] e bit 0x8000) e o menu do port abre.",
+            "Enquanto o menu do port está aberto sobre o título, o script nativo não recebe input (não abre a página de senha, não anda nem sai do título).",
+            "Removida a interceptação no gate v2_pw_gate_1041c da 1.0.3: ela nunca disparava (sel=0 no título e o gate exige edge de ESC). O caminho ESC nativo continua intacto."
+        ]
+    },
+    "validation": {
+        "standalone_compile": "PASS (v2_vm.cpp compila sem LVNX_RUST_MENU_PATCH; todo o código novo fica sob o define)",
+        "with_rust_menu_1_7_0_build": "PASS (make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen; NRO 8.893.229 bytes, SHA e553dba672faf2031435cc6dbb310d1690b3d4bda7a90c8dd214be96d45f0163)",
+        "host_runtime": "PASS no build host headless (mingw/SDL2): SETTINGS abre o menu do port e a página de senha não abre; NEW GAME segue para o nível 0x2B; QUIT TO DOS mantém o fluxo nativo; sem travamento com a tecla segurada",
+        "merge_with_local_multiplayer_1_1_0": "NÃO testado: os dois patches substituem src/sdl/v2_vm.cpp; o merge exige o limite MAX_LCS_CELLS elevado no Builder",
+        "runtime_tested": false
+    },
+    "notes": [
+        "O cursor do menu nativo fica em DS:0x794 como Y de sprite em 8.8 (0x8C00 NEW GAME, 0x9C00 SETTINGS, 0xAC00 QUIT TO DOS); os itens são desenhados nas linhas 0x0E/0x10/0x12 do grid 40x22 em DS:0x956C.",
+        "A página de senha nativa apaga as linhas 0x0E e 0x12, por isso elas identificam o menu.",
+        "O rótulo SETTINGS é compartilhado com o cabeçalho da página de senha (mesma string).",
+        "Fechar o menu do port (L2/CONTINUE) devolve o controle ao menu do título, que continua onde estava.",
+        "Nenhum teste de runtime no Switch/Eden foi executado; a validação cobre compilação, linkedição, NRO e o run headless no host."
+    ],
+    "archive": {
+        "filename": "lost-vikings-title-menu-settings-1.1.0-20261218.zip",
+        "sha256": "ECD90D1EF7D70B2171AC5CFE81F9A4E55910AE54288E18DD9475EE978507A2CA",
+        "size_bytes": 370944,
+        "location": "local-downloads",
+        "payload_manifest_verified": true
+    }
+}

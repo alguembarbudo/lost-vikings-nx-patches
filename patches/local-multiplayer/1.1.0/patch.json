@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "patch_id": "local-multiplayer",
+  "version": "1.1.0",
+  "display_name": "Multiplayer local · Co-op 2-3 jogadores + hot-join",
+  "status": "nro-built-and-linked-locally; merge-with-rust-menu-1.2.0-clean; eden-runtime-pending",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_coop.cpp": "D7468CBDAA4803EAA63E172156AB22200A6340C93C44ED3746CE4D85DAAB5E01",
+    "src/sdl/v2_coop.h": "D1BA2BB12918730F7DE05CCF539B15D06294CE1C6FF8ABB5B0EAE15E0C3654D7",
+    "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+    "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38",
+    "src/sdl/v2_vm.cpp": "09ED436633DF357A2B3CE51D9A7722D99C3F7B252190B48CFC07F6BB90868145"
+  },
+  "generator": {
+    "filename": "New-LostVikingsNXMultiplayerPatch.ps1",
+    "sha256": "00E73B8839CFD999CE0FCDBD3C3AAC32BE4F650912830FF8107EAFECCF3E3E2B",
+    "note": "Gera o ZIP a partir da origem unificada e da árvore patchada; não escreve na origem."
+  },
+  "generated_payload": {
+    "patch_id": "local-multiplayer",
+    "version": "1.1.0",
+    "files": [
+      { "path": "src/sdl/v2_coop.cpp", "action": "replace" },
+      { "path": "src/sdl/v2_coop.h", "action": "replace" },
+      { "path": "src/sdl/v2_ui.cpp", "action": "replace" },
+      { "path": "src/sdl/v2_ui.h", "action": "replace" },
+      { "path": "src/sdl/v2_vm.cpp", "action": "replace" },
+      { "path": "src/sdl/lvnx-multiplayer.enabled", "action": "add" }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "changes_since": {
+    "version": "1.0.0",
+    "items": [
+      "Hot-join agora conta um controle só depois do primeiro input real (botão ou stick além da deadzone): pads enumerados mas ociosos não seguram viking.",
+      "Split-screen de 2 jogadores: quando v2_options.split_screen != 0, o co-op local usa câmeras por jogador; o presenter já compõe as duas views (vertical/horizontal/AUTO). Com 3 jogadores a câmera continua compartilhada porque o presenter só tem duas views.",
+      "A contagem de jogadores locais pode ser alterada pelo menu durante o jogo; netplay, gravação e replay continuam bloqueados."
+    ]
+  },
+  "validation": {
+    "nro_build": "PASS",
+    "nro_command": "make -j8 -f Makefile.switch NOGENCODE=1 switch-nogen",
+    "nro_sha256": "C94DBF88006F4B4401849AEE31D514F03ACE55CC6EBAE880C8B7A5419B19AA6D",
+    "nro_size_bytes": 8909613,
+    "merged_with": "rust-topbar-menu 1.2.0 payload (git merge-file: 0 conflitos em src/sdl/v2_ui.cpp)",
+    "previous_combined_build": "rust-topbar-menu 1.2.0 + local-multiplayer 1.0.0: PASS em 18/12/2026 (LVNX_MAKE_EXIT=0, NRO 8.921.901 bytes)",
+    "runtime_tested": false
+  },
+  "notes": [
+    "1.1.0 substitui 1.0.0, que foi importado no Builder e compilado junto do menu Rust 1.2.0 com sucesso.",
+    "Porta os commits de co-op local da linhagem co-op (fd7d350..508c44e) para a origem unificada, que só ativava 2-3 jogadores por --coop, netplay ou replay.",
+    "Hot-join: sempre que um controle manda input ele entra como jogador; v2_coop_sync atribui automaticamente o primeiro viking vivo e livre.",
+    "Ao desconectar: o controle é liberado, os slots superiores são compactados e a contagem reduz (mínimo 1, pois o teclado continua no jogador 1).",
+    "A posse de viking por jogador é o comportamento clássico do co-op; reduzir a contagem pelo menu devolve os vikings ao modo de troca.",
+    "Pedidos de entrada/saída vêm da thread de render por atomic e são aplicados no frame boundary da thread do jogo.",
+    "O marcador src/sdl/lvnx-multiplayer.enabled define LVNX_ENABLE_MULTIPLAYER_PATCH no Makefile.switch (bit 2 de FEATURES no menu Rust).",
+    "Nenhum teste de runtime no Switch/Eden foi executado; a validação cobre compilação, linkedição e geração do NRO.",
+    "Nenhum arquivo original foi modificado; a árvore de validação ficou em %LOCALAPPDATA%\\Temp\\lvnx-mp-build."
+  ],
+  "archive": {
+    "filename": "lost-vikings-local-multiplayer-1.1.0-20261218.zip",
+    "sha256": "C2069EE7F2B1BE193ED5C73FD392C3D9E44B0B1ABDD5BBF46893A53F88736A88",
+    "size_bytes": 411920,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
+}

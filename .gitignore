@@ -1,5 +1,14 @@
+# Relatorios locais
+/audit-*.txt
+/catalog-update-*.txt
+/encoding-fix-*.txt
+/git-review-*.txt
+/config-protection-*.txt
+
+# Backups locais
+/backups/
+
+# Temporarios
+*.tmp
+*.bak
 *.log
-*.zip
-*.nro
-*.a
-/target/

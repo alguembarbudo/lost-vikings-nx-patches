@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "patch_id": "sameboy-default-gb-silent",
+  "version": "1.1.0",
+  "display_name": "SameBoy default.gb sem aviso",
+  "description": "Carrega somente default.gb, sem fallback Mario/toast e sem exigir o sentinel nativo de titulo.",
+  "status": "generated-zip-verified-locally",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "private",
+  "base_source_manifest_sha256": "B30ADA62CC243D542B08A02D2362580867D1A1FABCEA6E364C0FF4EA9632F8E5",
+  "required_capabilities": [
+    "sameboy",
+    "mgba"
+  ],
+  "generated_payload": {
+    "archive_location": "local-downloads",
+    "archive_sha256": "373105E79854F48AE4EBEEBBD505F8D3B6A9D607C9BB14FC5939DF1A41BB153B",
+    "files": [
+      {
+        "path": "src/sdl/v2_ui.cpp",
+        "sha256": "40F02605B013897CF9D0EB7ED11163D406F75B919159E4E3311F5670EBB45DD0",
+        "action": "replace"
+      }
+    ],
+    "archive_size_bytes": 26542,
+    "archive_filename": "easteregg.zip"
+  },
+  "notes": [
+    "Manifesto original extraido do ZIP e preservado.",
+    "SHA-256 do arquivo de payload conferido contra o manifesto.",
+    "Variante private: nao aplicar automaticamente em unified.",
+    "O ZIP permanece na pasta Downloads; nao foi copiado para o repositorio."
+  ]
+}

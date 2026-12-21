@@ -1,0 +1,18 @@
+{
+    "schema_version": 1,
+    "patch_id": "title-menu-settings",
+    "version": "1.1.0",
+    "display_name": "Menu do título - SETTINGS abre o menu do port",
+    "description": "Renomeia PASSWORD para SETTINGS no menu do título (mesmos 8 bytes) e redireciona a seleção de SETTINGS para o menu do port (menu Rust) em vez da página nativa de senha. O script nativo fica parado no menu enquanto o menu do port está aberto. Tudo sob LVNX_RUST_MENU_PATCH: sem o menu Rust o patch não muda o fluxo.",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities": [],
+    "files": [
+        {
+            "path": "src/sdl/v2_vm.cpp",
+            "action": "replace",
+            "sha256": "9E5736BB3BD6FD25F89773FA032A2B7BA5E5E3CF2C268BC44445CBA8A2F0A17A"
+        }
+    ]
+}

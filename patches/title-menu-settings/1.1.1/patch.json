@@ -1,0 +1,62 @@
+{
+    "schema_version": 1,
+    "patch_id": "title-menu-settings",
+    "version": "1.1.1",
+    "display_name": "Menu do título · SETTINGS abre o menu do port",
+    "status": "standalone-applicable; host-validated; nro-built-and-linked-locally; eden-runtime-pending",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "base_files": {
+        "src/sdl/v2_vm.cpp": "09ED436633DF357A2B3CE51D9A7722D99C3F7B252190B48CFC07F6BB90868145"
+    },
+    "generated_payload": {
+        "patch_id": "title-menu-settings",
+        "version": "1.1.1",
+        "files": [
+            {
+                "path": "src/sdl/v2_vm.cpp",
+                "action": "replace"
+            }
+        ],
+        "makefile_modified": false,
+        "static_library_in_generated_zip": false
+    },
+    "dependencies": {
+        "hard": [],
+        "runtime": [
+            "rust-topbar-menu"
+        ]
+    },
+    "changes_since": {
+        "version": "1.1.0",
+        "items": [
+            "v2_ui_title_options_opened é marcado ao abrir o menu do título: com rust-topbar-menu 1.8.0 isso ativa o layout de título (tela preta abaixo da logo, abas e opções no lugar do menu nativo).",
+            "Com rust-topbar-menu 1.7.0 ou anterior o flag não tem efeito e o menu abre no layout normal, como na 1.1.0."
+        ]
+    },
+    "validation": {
+        "standalone_compile": "PASS (v2_vm.cpp compila sem LVNX_RUST_MENU_PATCH; todo o código novo fica sob o define)",
+        "with_rust_menu_1_8_0_build": "PASS (make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen; NRO 8917805 bytes, SHA 8091bb31c6cd5f7eebe8923ab3c3c64af8a262089dc526408a4a43c8193f3ead)",
+        "host_runtime": "PASS no build host headless (mingw/SDL2): SETTINGS abre o menu do port; a pagina de senha nao abre; NEW GAME segue para o nivel 0x2B; QUIT TO DOS mantem o fluxo nativo; sem travamento com a tecla segurada",
+        "merge_with_local_multiplayer_1_1_0": "NÃO testado: os dois patches substituem src/sdl/v2_vm.cpp; o merge exige o limite MAX_LCS_CELLS elevado no Builder",
+        "runtime_tested": false
+    },
+    "notes": [
+        "Com rust-topbar-menu 1.8.0 o menu aberto no titulo usa o layout de titulo (tela preta sob a logo, abas e opcoes na fonte 8x8 original).",
+        "Com rust-topbar-menu 1.8.0 o menu aberto no titulo usa o layout de titulo (tela preta sob a logo, abas e opcoes na fonte 8x8 original).",
+        "Com rust-topbar-menu 1.8.0 o menu aberto no titulo usa o layout de titulo (tela preta sob a logo, abas e opcoes na fonte 8x8 original).",
+        "O cursor do menu nativo fica em DS:0x794 como Y de sprite em 8.8 (0x8C00 NEW GAME, 0x9C00 SETTINGS, 0xAC00 QUIT TO DOS); os itens são desenhados nas linhas 0x0E/0x10/0x12 do grid 40x22 em DS:0x956C.",
+        "A página de senha nativa apaga as linhas 0x0E e 0x12, por isso elas identificam o menu.",
+        "O rótulo SETTINGS é compartilhado com o cabeçalho da página de senha (mesma string).",
+        "Fechar o menu do port (B/L2/CONTINUE) devolve o controle ao menu do título, que continua onde estava.",
+        "Nenhum teste de runtime no Switch/Eden foi executado; a validação cobre compilação, linkedição, NRO e o run headless no host."
+    ],
+    "archive": {
+        "filename": "lost-vikings-title-menu-settings-1.1.1-20261219.zip",
+        "sha256": "C5ED594A1994AE13D33A1296B875CA863BB7923E2378A0FB07815A25713E8597",
+        "size_bytes": 370877,
+        "location": "local-downloads",
+        "payload_manifest_verified": true
+    }
+}

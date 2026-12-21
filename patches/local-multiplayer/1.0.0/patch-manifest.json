@@ -1,0 +1,45 @@
+{
+    "schema_version":  1,
+    "patch_id":  "local-multiplayer",
+    "version":  "1.0.0",
+    "display_name":  "Multiplayer local - Co-op 2-3 jogadores + hot-join",
+    "description":  "Porta o co-op local 2-3 jogadores para a origem unificada e adiciona hot-join de controles.",
+    "target_project_id":  "alguembarbudo/lost-vikings-nx",
+    "target_variant":  "unified",
+    "base_source_manifest_sha256":  "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities":  [
+                                  "local_coop_players_3"
+                              ],
+    "files":  [
+                  {
+                      "path":  "src/sdl/v2_coop.cpp",
+                      "action":  "replace",
+                      "sha256":  "29944102709b8bafbd17f0d90d89fd51c357eb67ae61cc355c6a9555486eb8a2"
+                  },
+                  {
+                      "path":  "src/sdl/v2_coop.h",
+                      "action":  "replace",
+                      "sha256":  "702c6ad794ec3a2bef3f10a5bf8ed3a3626c78c5652ba58900b9bf9f27e7ca28"
+                  },
+                  {
+                      "path":  "src/sdl/v2_ui.cpp",
+                      "action":  "replace",
+                      "sha256":  "a4cc82ec931c3f65a8d33b9d46ad560be65faae55b88bc9199eeb03355ba2ddc"
+                  },
+                  {
+                      "path":  "src/sdl/v2_ui.h",
+                      "action":  "replace",
+                      "sha256":  "cdbedeeab71ee97932b322239b14817420ca6f8afc252c69c6cfb6813089d23f"
+                  },
+                  {
+                      "path":  "src/sdl/v2_vm.cpp",
+                      "action":  "replace",
+                      "sha256":  "84edc416bfccf298ff5aa3e3b74eab89bcbadc260617529d6dced7a66cbfff14"
+                  },
+                  {
+                      "path":  "src/sdl/lvnx-multiplayer.enabled",
+                      "action":  "add",
+                      "sha256":  "d10448b26b40bbd47e6396aa7baf23800651a883bd16cedecfd3b2b240a24810"
+                  }
+              ]
+}

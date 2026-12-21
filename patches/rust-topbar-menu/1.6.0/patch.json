@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "patch_id": "rust-topbar-menu",
+  "version": "1.6.0",
+  "display_name": "Menu Rust · Interface Viking 16-bit",
+  "status": "nro-built-and-linked-locally-with-local-multiplayer-1.1.0; eden-runtime-pending",
+  "target_project_id": "alguembarbudo/lost-vikings-nx",
+  "target_variant": "unified",
+  "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+  "base_files": {
+    "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+    "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38",
+    "src/sdl/render_v2.cpp": "B6608903EB314CA1DA63538B5FD7F51714619CC103B97D334E67A07CD57D58CB"
+  },
+  "generated_payload": {
+    "patch_id": "rust-topbar-menu",
+    "version": "1.6.0",
+    "files": [
+      { "path": "src/sdl/v2_ui.cpp", "action": "replace" },
+      { "path": "src/sdl/v2_ui.h", "action": "replace" },
+      { "path": "src/sdl/render_v2.cpp", "action": "replace" },
+      { "path": "src/sdl/lvnx_rust_menu_ffi.h", "action": "add" },
+      { "path": "src/sdl/lvnx-rust-menu.enabled", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.toml", "action": "add" },
+      { "path": "src/lvnx_rust_menu/Cargo.lock", "action": "add" },
+      { "path": "src/lvnx_rust_menu/src/lib.rs", "action": "add" }
+    ],
+    "makefile_modified": false,
+    "static_library_in_generated_zip": false
+  },
+  "changes_since": {
+    "version": "1.5.0",
+    "items": [
+      "Volta o layout para texto 1x (a 1.5.0 em 2x ficou grande demais) e mantém a fonte 5x7 completa.",
+      "put_text_compact desenha uma sombra preta de 1 px atrás do texto para dar contraste sobre a arte do jogo.",
+      "O overlay de UI passa a ser amostrado em nearest mesmo com filtro linear no jogo (render_v2.cpp): o texto não borra no upscale.",
+      "STATS volta a aparecer: o bloco de desenho foi movido do trecho nativo excluído para o caminho sempre compilado.",
+      "SUBPIXEL mostra LIGADO/DESLIGADO e pode ser alternado (L2/R2 ou A) em vez do aviso estático INDISPONÍVEL.",
+      "Painel e aba ativa mais opacos (alpha 242/250) para reduzir a interferência do fundo."
+    ]
+  },
+  "validation": {
+    "nro_build": "PASS",
+    "nro_command": "make -j8 -f Makefile.switch NOGENCODE=1 switch-nogen",
+    "nro_sha256": "04B8C55FE9F1D03D9CBA329F2A5A1B6F33F01E3069D62C971DE02D50C65B8666",
+    "nro_size_bytes": 8925997,
+    "combined_with": "local-multiplayer 1.1.0",
+    "combine_check": "git merge-file dos dois payloads sobre a origem 9FDA reproduz byte a byte v2_ui.cpp, v2_ui.h e render_v2.cpp compilados",
+    "runtime_tested": false
+  },
+  "notes": [
+    "Derivado da 1.4.0 (layout 1x) com as correções de contraste/nitidez e o retorno do STATS.",
+    "render_v2.cpp entra no payload pela primeira vez: a única mudança é forçar SDL_ScaleModeNearest na textura do overlay de UI.",
+    "O merge com o multiplayer local 1.1.0 foi verificado para os três arquivos compartilhados.",
+    "Nenhum teste de runtime no Switch/Eden foi executado."
+  ],
+  "archive": {
+    "filename": "lost-vikings-rust-topbar-1.6.0-20261218.zip",
+    "sha256": "5B55FF4CDC4E9D697C3D4C37F8B2435BAF9A2A4BC8181010CF0BCCC93AB00E4D",
+    "size_bytes": 64629,
+    "location": "local-downloads",
+    "payload_manifest_verified": true
+  }
+}
