@@ -1,0 +1,79 @@
+{
+    "schema_version": 1,
+    "patch_id": "local-multiplayer",
+    "version": "1.2.0",
+    "display_name": "Multiplayer local · Co-op 2-3 jogadores + hot-join",
+    "status": "merged-with-rust-topbar-menu-1.8.1-and-title-menu-settings-1.1.2; nro-built-locally; eden-runtime-pending",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "base_files": {
+        "src/sdl/v2_coop.cpp": "D7468CBDAA4803EAA63E172156AB22200A6340C93C44ED3746CE4D85DAAB5E01",
+        "src/sdl/v2_coop.h": "D1BA2BB12918730F7DE05CCF539B15D06294CE1C6FF8ABB5B0EAE15E0C3654D7",
+        "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
+        "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38",
+        "src/sdl/v2_vm.cpp": "09ED436633DF357A2B3CE51D9A7722D99C3F7B252190B48CFC07F6BB90868145"
+    },
+    "generated_payload": {
+        "patch_id": "local-multiplayer",
+        "version": "1.2.0",
+        "files": [
+            {
+                "path": "src/sdl/v2_coop.cpp",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/v2_coop.h",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/v2_ui.cpp",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/v2_ui.h",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/v2_vm.cpp",
+                "action": "replace"
+            },
+            {
+                "path": "src/sdl/lvnx-multiplayer.enabled",
+                "action": "add"
+            }
+        ],
+        "makefile_modified": false,
+        "static_library_in_generated_zip": false
+    },
+    "changes_since": {
+        "version": "1.1.0",
+        "items": [
+            "Inventário em co-op: bordas de navegação e cursor nativo por jogador (v2_ui_inventory_nav_edges_by_player, g_inventory_cursor_*), cada jogador controla o próprio seletor.",
+            "Contagem de jogadores locais ajustável durante o jogo (change_local_players, 1..3) com pedido aplicado no frame boundary.",
+            "Integração validada junto do rust-topbar-menu 1.8.1 e do title-menu-settings 1.1.2 (host e NRO Switch)."
+        ]
+    },
+    "validation": {
+        "standalone": "não testado nesta rodada",
+        "merged_host_build": "PASS (mingw/SDL2, .obj-headless-nogen)",
+        "merged_switch_build": "PASS (make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen)",
+        "merged_nro_sha256": "0B3AC506976DC124884FB09337A5778FB1FB4E61628A7A8668E8D8853820AEAC",
+        "merged_nro_size_bytes": 8950573,
+        "merged_with": "rust-topbar-menu 1.8.1 + title-menu-settings 1.1.2",
+        "merge_conflicts": "8 resolvidos à mão (7 em v2_ui.cpp, 1 em v2_ui.h); v2_vm.cpp mergeou limpo",
+        "runtime_tested": false
+    },
+    "notes": [
+        "Importado para o catálogo a partir de local-multiplayer-1.2.0.zip do Builder.",
+        "A árvore combinada de validação ficou em %LOCALAPPDATA%\\Temp\\lvnx-merge-mp\\tree.",
+        "Nenhum teste de runtime no Switch/Eden foi executado."
+    ],
+    "archive": {
+        "filename": "local-multiplayer-1.2.0.zip",
+        "sha256": "0B5B6B8A381336A4657A998E87DA9B489C18DE19375A173CE17C8D69452E89C1",
+        "size_bytes": 411983,
+        "location": "builder-patches",
+        "payload_manifest_verified": true
+    }
+}

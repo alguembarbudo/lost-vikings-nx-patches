@@ -15,9 +15,9 @@
         },
         {
             "id": "local-multiplayer",
-            "latest_version": "1.1.0",
-            "path": "patches/local-multiplayer/1.1.0/patch.json",
-            "status": "merge-with-rust-menu-1.2.0-clean; eden-runtime-pending"
+            "latest_version": "1.2.0",
+            "path": "patches/local-multiplayer/1.2.0/patch.json",
+            "status": "merged-with-rust-menu-1.8.1-and-title-1.1.2; nro-built-locally; eden-runtime-pending"
         },
         {
             "id": "title-menu-settings",
