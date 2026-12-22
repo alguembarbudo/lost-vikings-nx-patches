@@ -1,5 +1,5 @@
 {
-    "schema_version": 1,
+    "schema_version": 2,
     "patch_id": "title-menu-settings",
     "version": "1.1.2",
     "display_name": "Menu do título - SETTINGS abre o menu do port",
@@ -12,7 +12,8 @@
         {
             "path": "src/sdl/v2_vm.cpp",
             "action": "replace",
-            "sha256": "23B3EDF3263A8E061A7EEACBD2C140FEB2000DE9030C085825A682FB69598041"
+            "sha256": "6ACFF64688A0067442070156EC07E6D6AC0FBC9531327C81680E31D38510AA4F"
         }
-    ]
-}
+    ],
+    "base_port_commit": "578ed08fb031e0ed34d59c8b2d770f51abd7f4e0"
+}

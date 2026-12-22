@@ -1,5 +1,5 @@
 {
-    "schema_version": 1,
+    "schema_version": 2,
     "patch_id": "rust-topbar-menu",
     "version": "1.8.1",
     "display_name": "Menu Rust - Interface Viking 16-bit",
@@ -22,7 +22,7 @@
         {
             "path": "src/lvnx_rust_menu/src/lib.rs",
             "action": "add",
-            "sha256": "04B492014B67630B0B2614A32A704C1988F30D0BCE14C0693AC7805B1EA7F1A9"
+            "sha256": "FD5E2F4C1C14416A78609B36BE39D7796268755DCEDD31378F3569DD6CDDF266"
         },
         {
             "path": "src/sdl/lvnx-rust-menu.enabled",
@@ -57,12 +57,13 @@
         {
             "path": "src/sdl/v2_ui.cpp",
             "action": "replace",
-            "sha256": "A28F5E9D52BBB8E651FF031EF3E879F54BC68BD6146A254FC1F639E8767D1AA9"
+            "sha256": "C5203538F8FCB601B4380BDE4368A9F5A06D4AA97625BBE514ED3E58A85D7BD7"
         },
         {
             "path": "src/sdl/v2_ui.h",
             "action": "replace",
-            "sha256": "06CEA62DD0F4ED5A38E658423052061EA9AD968A7CA07563D19A4600080EA0E8"
+            "sha256": "C964BF7C6237006D325DE8AEE114C1721649E891388FAE0452DE84D04B83B754"
         }
-    ]
-}
+    ],
+    "base_port_commit": "578ed08fb031e0ed34d59c8b2d770f51abd7f4e0"
+}

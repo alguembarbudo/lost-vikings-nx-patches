@@ -1,45 +1,46 @@
 {
-    "schema_version":  1,
-    "patch_id":  "local-multiplayer",
-    "version":  "1.2.0",
-    "display_name":  "Multiplayer local - Co-op 2-3 jogadores + hot-join",
-    "description":  "Co-op local 2-3 jogadores com hot-join por input real, split-screen de 2 jogadores e contagem ajustavel durante o jogo.",
-    "target_project_id":  "alguembarbudo/lost-vikings-nx",
-    "target_variant":  "unified",
-    "base_source_manifest_sha256":  "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
-    "required_capabilities":  [
-                                  "local_coop_players_3"
-                              ],
-    "files":  [
-                  {
-                      "path":  "src/sdl/v2_coop.cpp",
-                      "action":  "replace",
-                      "sha256":  "6879c276f420d6a0dc3dd9cb58fcaa444e9df74288705b1172746eb5a32cf521"
-                  },
-                  {
-                      "path":  "src/sdl/v2_coop.h",
-                      "action":  "replace",
-                      "sha256":  "702c6ad794ec3a2bef3f10a5bf8ed3a3626c78c5652ba58900b9bf9f27e7ca28"
-                  },
-                  {
-                      "path":  "src/sdl/v2_ui.cpp",
-                      "action":  "replace",
-                      "sha256":  "6a6c7747e06f8786561aed3c086ba31f3f1ed2c7923da82d7dbbe23ca75e85ea"
-                  },
-                  {
-                      "path":  "src/sdl/v2_ui.h",
-                      "action":  "replace",
-                      "sha256":  "c72a8bc439c9ef6738f02381e97dc033866ff5611a51ad6f64b08d0d3042e827"
-                  },
-                  {
-                      "path":  "src/sdl/v2_vm.cpp",
-                      "action":  "replace",
-                      "sha256":  "cd3612398747f71a1df492cb1816b5d646278bacf7353876a1f5caa9018ff72c"
-                  },
-                  {
-                      "path":  "src/sdl/lvnx-multiplayer.enabled",
-                      "action":  "add",
-                      "sha256":  "d10448b26b40bbd47e6396aa7baf23800651a883bd16cedecfd3b2b240a24810"
-                  }
-              ]
+    "schema_version": 2,
+    "patch_id": "local-multiplayer",
+    "version": "1.2.0",
+    "display_name": "Multiplayer local - Co-op 2-3 jogadores + hot-join",
+    "description": "Co-op local 2-3 jogadores com hot-join por input real, split-screen de 2 jogadores e contagem ajustavel durante o jogo.",
+    "target_project_id": "alguembarbudo/lost-vikings-nx",
+    "target_variant": "unified",
+    "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "required_capabilities": [
+        "local_coop_players_3"
+    ],
+    "files": [
+        {
+            "path": "src/sdl/v2_coop.cpp",
+            "action": "replace",
+            "sha256": "6879c276f420d6a0dc3dd9cb58fcaa444e9df74288705b1172746eb5a32cf521"
+        },
+        {
+            "path": "src/sdl/v2_coop.h",
+            "action": "replace",
+            "sha256": "702c6ad794ec3a2bef3f10a5bf8ed3a3626c78c5652ba58900b9bf9f27e7ca28"
+        },
+        {
+            "path": "src/sdl/v2_ui.cpp",
+            "action": "replace",
+            "sha256": "6a6c7747e06f8786561aed3c086ba31f3f1ed2c7923da82d7dbbe23ca75e85ea"
+        },
+        {
+            "path": "src/sdl/v2_ui.h",
+            "action": "replace",
+            "sha256": "c72a8bc439c9ef6738f02381e97dc033866ff5611a51ad6f64b08d0d3042e827"
+        },
+        {
+            "path": "src/sdl/v2_vm.cpp",
+            "action": "replace",
+            "sha256": "cd3612398747f71a1df492cb1816b5d646278bacf7353876a1f5caa9018ff72c"
+        },
+        {
+            "path": "src/sdl/lvnx-multiplayer.enabled",
+            "action": "add",
+            "sha256": "d10448b26b40bbd47e6396aa7baf23800651a883bd16cedecfd3b2b240a24810"
+        }
+    ],
+    "base_port_commit": "578ed08fb031e0ed34d59c8b2d770f51abd7f4e0"
 }

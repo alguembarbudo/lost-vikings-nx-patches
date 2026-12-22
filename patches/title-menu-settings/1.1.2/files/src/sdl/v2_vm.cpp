@@ -24513,20 +24513,6 @@ bool v2_run_inventory_frame(uint8_t* shadow) {
     uint16_t inventory_edges =
         v2_ui_inventory_nav_edges.exchange(0, std::memory_order_acq_rel);
 
-#if LVNX_RUST_MENU_PATCH
-    // Publish the selected slot's screen position: the MOUSE inventory cursor
-    // in the presenter chases it. The selector's VGA address comes from the
-    // same DS table the selector draw reads (di = slot*2 into 0x7A9E's table);
-    // the HUD band is the bottom 64 rows of the 320x240 canvas.
-    {
-        const uint16_t slot = v2gs(shadow).quit_active();      // (viking << 1) + sel
-        const uint16_t dv = *(uint16_t*)(shadow + (uint16_t)(slot * 2 - 0x7A9E));
-        const int sx = (int)(dv % 0x56u) * 4 + 10;
-        const int sy = 176 + (int)(dv / 0x56u) + 10;
-        v2_ui_inventory_cursor_update(true, sx, sy);
-    }
-#endif
-
     // L2 is BACK in both inventory modes. The original carrying-item mode
     // uses 0x2000 for its accepted exit; browsing mode uses 0x1000.
     if ((inventory_edges & 0x1000u) && v2gs(shadow).quit_mode() == 0) {

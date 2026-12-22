@@ -100,8 +100,8 @@
     ],
     "archive": {
         "filename": "lost-vikings-rust-topbar-1.8.1-20261219.zip",
-        "sha256": "8667835608B85E49E81A1B102805196A9F92D0D6111FBBC65B5DF038C86094DB",
-        "size_bytes": 77842,
+        "sha256": "9E396E2263A9C5F8728FA876D58E72F5CAE2128B05E3B4D64B26DC462B4E03F8",
+        "size_bytes": 76878,
         "location": "local-downloads",
         "payload_manifest_verified": true
     }

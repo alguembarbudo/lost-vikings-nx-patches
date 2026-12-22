@@ -71,8 +71,8 @@
     ],
     "archive": {
         "filename": "local-multiplayer-1.2.0.zip",
-        "sha256": "0B5B6B8A381336A4657A998E87DA9B489C18DE19375A173CE17C8D69452E89C1",
-        "size_bytes": 411983,
+        "sha256": "D968625B076DB58435877E8C8F8E3F85D8C9C2F4476FE13A488730B6588206E9",
+        "size_bytes": 409383,
         "location": "builder-patches",
         "payload_manifest_verified": true
     }

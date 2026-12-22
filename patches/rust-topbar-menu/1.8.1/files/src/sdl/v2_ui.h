@@ -40,7 +40,6 @@ struct V2Options {
     std::atomic<int> ui_language{1};          // UI-only locale: 0 English, 1 Brazilian Portuguese (default)
     std::atomic<bool> ui_high_contrast{false}; // stronger overlay contrast for readability
     std::atomic<int> menu_opacity{80}; // Rust menu opacity, 40..100 percent
-    std::atomic<bool> inventory_mouse{false}; // inventory cursor: false ORIGINAL (d-pad steps), true MOUSE (free pointer on the right stick)
     std::atomic<int> cursor_viking{0};        // viking cursor: 0 AUTO (the player driving the menu), 1 ERIK, 2 BALEOG, 3 OLAF, 4 FANG, 5 SCORCH
     std::atomic<bool> menu_pause{false};      // pause the game while the quick menu is open
 };
@@ -81,9 +80,6 @@ void v2_ui_cancel_title_options_request();
 extern std::atomic<bool> v2_ui_game_paused;             // simulation pause, independent of overlay
 extern std::atomic<bool> v2_ui_inventory_open;           // native inventory is visible while the world keeps ticking
 extern std::atomic<uint16_t> v2_ui_inventory_nav_edges;  // inventory D-pad/stick/L2/R2 edges consumed by the inventory VM
-// game thread -> render thread: where the selected inventory slot is on the 320x240 screen
-// (the MOUSE cursor chases it). active=false when there is no inventory selection.
-void v2_ui_inventory_cursor_update(bool active, int x, int y);
 extern std::atomic<bool> v2_ui_password_screen_active;   // native password entry screen
 extern std::atomic<bool> v2_ui_password_error;           // last submitted password was not found
 extern std::atomic<bool> v2_ui_emulator_active;         // freezes game VM and game audio while an emulator runs

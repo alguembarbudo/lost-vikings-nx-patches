@@ -27,9 +27,9 @@ O gerador PowerShell v7.2 original permanece preservado em `generator/`.
 - ID: `rust-topbar-menu`
 - Versão: `1.8.1`
 - ZIP local: `lost-vikings-rust-topbar-1.8.1-20261219.zip`
-- ZIP SHA-256: `1FEF7E17F39D5671574F0C14049B76869B8EA0ECCB49E5778CF40BF41F148F90`
+- ZIP SHA-256: `9E396E2263A9C5F8728FA876D58E72F5CAE2128B05E3B4D64B26DC462B4E03F8`
 
-Quando o menu é aberto no menu do título, ele desenha o layout de título: a logo original continua sendo desenhada pelo jogo, o fundo fica preto abaixo dela, o cabeçalho mostra só a aba aberta como `< JOGO >` (L/R troca) e as opções aparecem embaixo com a fonte 8x8 original do jogo (`src/sdl/lvnx_native_font.h`, gerada do chunk 2 do DATA.DAT por `generator/gen_native_font.py`). O cursor é a cabeça do viking original, com três variantes (Erik, Baleog e Olaf em `src/sdl/lvnx_title_marker.h`): a cabeça mostrada é a do jogador que está usando o menu. Esquerda/direita alteram a opção selecionada quando ela é ajustável (itens só clicáveis continuam trocando de aba). A aba JOGO no modo título mostra só as 6 opções (sem CONTINUAR/REINICIAR FASE) e B/L2 fecha em um toque. O layout é decidido por `v2_ui_title_screen_active` (nível 0x26 do título), então não aparece sobre uma fase. Traz também a opção `CURSOR INVENTARIO < ORIGINAL | MOUSE >` (aba SISTEMA): no modo MOUSE o analógico direito move um ponteiro livre no inventário, desenhado com a cabeça do viking, e a seleção do jogo persegue o ponteiro. Sem o `title-menu-settings` o menu é idêntico à 1.7.0. Compilada e linkada com `title-menu-settings` 1.1.2 (NRO `201B1F4B…1B3596D`, 8.921.901 bytes).
+Quando o menu é aberto no menu do título, ele desenha o layout de título: a logo original continua sendo desenhada pelo jogo, o fundo fica preto abaixo dela, o cabeçalho mostra só a aba aberta como `< JOGO >` (L/R troca) e as opções aparecem embaixo com a fonte 8x8 original do jogo (`src/sdl/lvnx_native_font.h`, gerada do chunk 2 do DATA.DAT por `generator/gen_native_font.py`). O cursor é a cabeça do viking original, com três variantes (Erik, Baleog e Olaf em `src/sdl/lvnx_title_marker.h`): a cabeça mostrada é a do jogador que está usando o menu. Esquerda/direita alteram a opção selecionada quando ela é ajustável (itens só clicáveis continuam trocando de aba). A aba JOGO no modo título mostra só as 6 opções (sem CONTINUAR/REINICIAR FASE) e B/L2 fecha em um toque. O layout é decidido por `v2_ui_title_screen_active` (nível 0x26 do título), então não aparece sobre uma fase. Traz também a opção `CURSOR INVENTARIO < ORIGINAL | MOUSE >` (aba SISTEMA): no modo MOUSE o analógico direito move um ponteiro livre no inventário, desenhado com a cabeça do viking, e a seleção do jogo persegue o ponteiro. Sem o `title-menu-settings` o menu é idêntico à 1.7.0. Compilada e linkada com `title-menu-settings` 1.1.2 (NRO `3647B070…CCE0EE72`, 8.921.901 bytes).
 
 ### Menu Rust 1.8.0 — primeiro layout de título
 
@@ -47,7 +47,7 @@ Primeiro layout de título (tela preta abaixo da logo, fileira com as 5 abas e l
 - ZIP local: `lost-vikings-rust-topbar-1.7.0-20261218.zip`
 - ZIP SHA-256: `4A957E2C03536265B2D3F1701FE49BEE2589F0F7991307B32449C2F992CCE0D8`
 
-Eleva o buffer de áudio padrão do Switch de 512 para 1024 frames (o 512 sofria underrun no hardware); o menu continua oferecendo 256/512/1024, aplicado no próximo start. Só `src/sdl/v2_ui.h` mudou em relação à 1.6.0. Compilada e linkada junto do `local-multiplayer` 1.1.0 (NRO `201B1F4B…1B3596D`).
+Eleva o buffer de áudio padrão do Switch de 512 para 1024 frames (o 512 sofria underrun no hardware); o menu continua oferecendo 256/512/1024, aplicado no próximo start. Só `src/sdl/v2_ui.h` mudou em relação à 1.6.0. Compilada e linkada junto do `local-multiplayer` 1.1.0 (NRO `602AB2F5…1342BA`).
 
 ### Menu Rust 1.6.0 — contraste, nitidez e STATS
 
@@ -117,7 +117,7 @@ Requer as capacidades `sameboy` e `mgba`.
 - Variante: `unified`
 - Base SHA-256: `9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8`
 - ZIP local: `lost-vikings-title-menu-settings-1.1.2-20261219.zip`
-- ZIP SHA-256: `10B2676611272F5CBD4EA41844300F023F44E2C4FC58E51BF867B38E9309D292`
+- ZIP SHA-256: `33AFE6F01FB2DB43110E66A0F018768D9166C232754D13264BE52BE62FD2938F`
 
 Renomeia `PASSWORD` para `SETTINGS` no menu nativo do título (em memória, mesmos 8 bytes) e redireciona a seleção de `SETTINGS` para o menu do port em vez da página de senha. A interceptação é no ponto real: o menu do título é o nível `0x26`, com o cursor em `DS:0x794` (Y 8.8: `0x8C00`/`0x9C00`/`0xAC00`) e os itens nas linhas `0x0E/0x10/0x12` do grid em `DS:0x956C`. O `RETURN` sobre `SETTINGS` é retirado dos dois canais (`[28C]` e bit `0x8000`) e o menu abre; enquanto aberto, o script nativo não recebe input. A 1.1.2 marca o nível `0x26` como "tela do título" (`native_title`), o que liga o layout de título do `rust-topbar-menu` 1.8.1, e publica a posição do slot selecionado do inventário (para o cursor MOUSE). Validado no build host headless e no NRO Switch (`7B6F2F02…B15FC67D1`, 8.921.901 bytes, combinado com o menu Rust 1.8.1). A 1.0.3 fica como fallback. Runtime no Switch/Eden pendente.
 

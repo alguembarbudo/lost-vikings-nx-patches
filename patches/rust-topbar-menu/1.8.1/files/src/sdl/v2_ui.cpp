@@ -43,14 +43,6 @@ std::atomic<bool> v2_ui_game_paused{false};
 std::atomic<bool> v2_ui_inventory_open{false};
 std::atomic<uint16_t> v2_ui_inventory_nav_edges{0};
 // Where the game's inventory selection is on screen (game thread publishes it).
-static std::atomic<int> g_inv_sel_x{-1};
-static std::atomic<int> g_inv_sel_y{-1};
-static std::atomic<bool> g_inv_sel_active{false};
-void v2_ui_inventory_cursor_update(bool active, int x, int y) {
-    g_inv_sel_x.store(x, std::memory_order_relaxed);
-    g_inv_sel_y.store(y, std::memory_order_relaxed);
-    g_inv_sel_active.store(active, std::memory_order_release);
-}
 std::atomic<bool> v2_ui_password_screen_active{false};
 std::atomic<bool> v2_ui_password_error{false};
 std::atomic<bool> v2_ui_emulator_active{false};
@@ -162,7 +154,6 @@ void v2_options_ensure_loaded() {
             else if (!strcmp(key, "ui_language")) v2_options.ui_language = (val == 0) ? 0 : 1;
             else if (!strcmp(key, "ui_high_contrast")) v2_options.ui_high_contrast = val != 0;
             else if (!strcmp(key, "menu_opacity")) v2_options.menu_opacity = (val >= 40 && val <= 100) ? val : 80;
-            else if (!strcmp(key, "inventory_mouse")) v2_options.inventory_mouse = val != 0;   // inventory cursor: ORIGINAL / MOUSE
             else if (!strcmp(key, "cursor_viking")) v2_options.cursor_viking = (val >= 0 && val <= 5) ? val : 0;   // AUTO / the 5 characters
             else if (!strcmp(key, "menu_pause")) v2_options.menu_pause = val != 0;   // pause the game while the quick menu is open
         }
@@ -195,7 +186,6 @@ void v2_options_save() {
     fprintf(f, "music_volume=%d\nsfx_volume=%d\n", v2_options.music_volume.load(), v2_options.sfx_volume.load());
     fprintf(f, "ui_language=%d\nui_high_contrast=%d\n", v2_options.ui_language.load(), (int)v2_options.ui_high_contrast.load());
     fprintf(f, "menu_opacity=%d\n", v2_options.menu_opacity.load());
-    fprintf(f, "inventory_mouse=%d\n", (int)v2_options.inventory_mouse.load());
     fprintf(f, "cursor_viking=%d\n", v2_options.cursor_viking.load());
     fprintf(f, "menu_pause=%d\n", (int)v2_options.menu_pause.load());
     fprintf(f, "subpixel=%d\nmotion=%d\ncamera=%d\nframe_delay=%d\n", (int)v2_options.subpixel.load(), v2_options.motion.load(), v2_options.camera.load(), (int)v2_options.frame_delay.load());
@@ -1260,7 +1250,6 @@ static void lvnx_rust_menu_adjust_option(uint32_t id, int dir) {
     case 25: v2_options.menu_opacity = v2_options.menu_opacity.load() + 10 * up < 40 ? 40
                                     : v2_options.menu_opacity.load() + 10 * up > 100 ? 100
                                     : v2_options.menu_opacity.load() + 10 * up; break;
-    case 26: v2_options.inventory_mouse = !v2_options.inventory_mouse.load(); break;
     case 27: v2_options.cursor_viking = (v2_options.cursor_viking.load() + up + 6) % 6; break;
     case 28: v2_options.menu_pause = !v2_options.menu_pause.load(); break;
     case 29: g_quick_slot = (g_quick_slot.load() % 9) + 1; break;
@@ -1316,8 +1305,6 @@ extern "C" uint32_t lvnx_rust_menu_option_text(uint32_t id, uint32_t english, ch
         break;
     }
     case 25: snprintf(output, capacity, "%s < %d%% >", english ? "MENU OPACITY" : "OPACIDADE MENU", v2_options.menu_opacity.load()); break;
-    case 26: snprintf(output, capacity, "%s < %s >", english ? "INVENTORY CURSOR" : "CURSOR INVENTARIO",
-                      v2_options.inventory_mouse.load() ? "MOUSE" : (english ? "ORIGINAL" : "ORIGINAL")); break;
     case 27: {
         static const char* const NAMES[6] = { "AUTO", "ERIK", "BALEOG", "OLAF", "FANG", "SCORCH" };
         snprintf(output, capacity, "%s < %s >", english ? "VIKING CURSOR" : "CURSOR VIKING", NAMES[v2_options.cursor_viking.load() % 6]);
@@ -1409,9 +1396,6 @@ uint32_t g_inventory_nav_next_ms = 0;
 // MOUSE inventory cursor (option CURSOR INVENTARIO): a free pointer on the
 // right stick; the game's slot selection chases it through the same nav-edge
 // channel the d-pad uses.
-static float   g_inv_ptr_x = 160.0f, g_inv_ptr_y = 208.0f;
-static int16_t g_inv_ptr_ax = 0, g_inv_ptr_ay = 0;
-static bool    g_inv_ptr_seeded = false;
 bool g_l2_pressed = false, g_r2_pressed = false; // L2/R2 adjust the highlighted option
 const int NAV_DEADZONE = 16000;        // the pads' dead zone (v2_coop.cpp dir_bits)
 const uint32_t NAV_REPEAT_DELAY_MS = 400, NAV_REPEAT_MS = 100;
@@ -1944,12 +1928,6 @@ bool v2_ui_handle_pad(const SDL_Event* e) {
             if (v2_coop_pad_player_index((int)e->caxis.which) != 0)
                 return false; // only P1 owns the shared inventory cursor
             if (rx || ry) {
-                if (v2_options.inventory_mouse.load()) {
-                    // MOUSE mode: the stick moves the free pointer, no step edges
-                    if (rx) g_inv_ptr_ax = e->caxis.value;
-                    else g_inv_ptr_ay = e->caxis.value;
-                    return true;
-                }
                 if (rx) g_inventory_nav_ax = e->caxis.value;
                 else g_inventory_nav_ay = e->caxis.value;
                 inventory_nav_press(inventory_nav_of_stick());
@@ -1976,45 +1954,6 @@ void v2_ui_pad_tick() {
     const uint32_t now = SDL_GetTicks();
     const bool inv_open = v2_ui_inventory_open.load(std::memory_order_acquire) &&
                           !v2_ui_menu_open.load(std::memory_order_acquire);
-    if (inv_open && v2_options.inventory_mouse.load()) {
-        // MOUSE cursor: move the free pointer and let the game selection
-        // chase it (one nav edge per tick, the same channel as the d-pad).
-        // With the stick idle the pointer sits on the selection, so it never
-        // drags the selection by itself.
-        const int adx = g_inv_ptr_ax < 0 ? -g_inv_ptr_ax : g_inv_ptr_ax;
-        const int ady = g_inv_ptr_ay < 0 ? -g_inv_ptr_ay : g_inv_ptr_ay;
-        const bool stick_active = adx > NAV_DEADZONE || ady > NAV_DEADZONE;
-        if (!g_inv_ptr_seeded && g_inv_sel_active.load(std::memory_order_acquire)) {
-            g_inv_ptr_x = (float)g_inv_sel_x.load();
-            g_inv_ptr_y = (float)g_inv_sel_y.load();
-            g_inv_ptr_seeded = true;
-        }
-        if (stick_active) {
-            g_inv_ptr_x += (float)g_inv_ptr_ax * (4.0f / 32768.0f);
-            g_inv_ptr_y += (float)g_inv_ptr_ay * (4.0f / 32768.0f);
-            if (g_inv_ptr_x < 6.0f) g_inv_ptr_x = 6.0f;
-            if (g_inv_ptr_x > 314.0f) g_inv_ptr_x = 314.0f;
-            if (g_inv_ptr_y < 178.0f) g_inv_ptr_y = 178.0f;
-            if (g_inv_ptr_y > 234.0f) g_inv_ptr_y = 234.0f;
-            if (g_inv_sel_active.load(std::memory_order_acquire)) {
-                const int dx = (int)g_inv_ptr_x - g_inv_sel_x.load();
-                const int dy = (int)g_inv_ptr_y - g_inv_sel_y.load();
-                uint16_t edge = 0;
-                if (dx * dx + dy * dy > 64) {
-                    const int x2 = dx < 0 ? -dx : dx, y2 = dy < 0 ? -dy : dy;
-                    if (x2 >= y2) edge = dx > 0 ? 0x0100 : 0x0200;   // right / left
-                    else          edge = dy > 0 ? 0x0400 : 0x0800;   // down / up
-                }
-                if (edge) v2_ui_inventory_nav_edges.fetch_or(edge, std::memory_order_release);
-            }
-        } else if (g_inv_sel_active.load(std::memory_order_acquire)) {
-            g_inv_ptr_x = (float)g_inv_sel_x.load();
-            g_inv_ptr_y = (float)g_inv_sel_y.load();
-        }
-    } else if (!inv_open) {
-        g_inv_ptr_seeded = false;
-        g_inv_ptr_ax = g_inv_ptr_ay = 0;
-    }
     if (v2_ui_inventory_open.load(std::memory_order_acquire) &&
         !v2_ui_menu_open.load(std::memory_order_acquire)) {
         if (g_inventory_stick_nav != NAV_NONE &&
@@ -2221,10 +2160,6 @@ bool v2_ui_draw(uint32_t* rgba, int w, int h, SDL_PixelFormat* fmt, bool transpa
     }
 #if LVNX_RUST_MENU_PATCH
     // MOUSE inventory cursor: the viking head on the free pointer (right stick).
-    if (v2_ui_inventory_open.load(std::memory_order_acquire) && v2_options.inventory_mouse.load()) {
-        put_viking_head(rgba, w, h, fmt, (int)g_inv_ptr_x - 4, (int)g_inv_ptr_y - 4, viking_cursor_index(), 2);
-        drew = true;
-    }
 #endif
     const bool stats_hc = v2_options.ui_high_contrast.load();
     const uint32_t stats_white = SDL_MapRGBA(fmt, 255, 255, 255, 255);
