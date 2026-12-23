@@ -1223,7 +1223,7 @@ static void lvnx_rust_menu_adjust_option(uint32_t id, int dir) {
     case 7: v2_options.smooth = (v2_options.smooth.load() + up + 3) % 3; break;
     case 8: v2_options.filter = filter_step(v2_options.filter.load(), up); break;
     case 9: v2_options.integer_scale = !v2_options.integer_scale.load(); break;
-    case 10: v2_options.border = (v2_options.border.load() + up + 2) % 2; break;
+    case 10: v2_options.border = (v2_options.border.load() + up + 3) % 3; break;
     case 11: if (sim_locked()) return; v2_options.wide = (v2_options.wide.load() + up + 3) % 3; v2_ui_toast("WIDE: NEXT LEVEL"); break;
     case 12: {
         v2_options.sound_mode = (v2_options.sound_mode.load() + up + 4) % 4;
@@ -1283,7 +1283,13 @@ extern "C" uint32_t lvnx_rust_menu_option_text(uint32_t id, uint32_t english, ch
     case 7: snprintf(output, capacity, "%s < %s >", english ? "SMOOTH" : "SUAVIZACAO", SMOOTH[v2_options.smooth.load() % 3]); break;
     case 8: snprintf(output, capacity, "%s < %s >", english ? "FILTER" : "FILTRO", FILTER[v2_options.filter.load() % 6]); break;
     case 9: snprintf(output, capacity, "%s [%s]", english ? "INTEGER SCALE" : "ESCALA INTEIRA", v2_options.integer_scale.load() ? on : off); break;
-    case 10: snprintf(output, capacity, "%s < %s >", english ? "BORDER" : "BORDA", v2_options.border.load() ? (english ? "GLOW" : "BRILHO") : (english ? "BLACK" : "PRETA")); break;
+    case 10: {
+        static const char* const EN[3] = { "BLACK", "GLOW", "TV" };
+        static const char* const PT[3] = { "PRETA", "BRILHO", "TV" };
+        const int b = v2_options.border.load() % 3;
+        snprintf(output, capacity, "%s < %s >", english ? "BORDER" : "BORDA", english ? EN[b] : PT[b]);
+        break;
+    }
     case 11: snprintf(output, capacity, "%s < %s >", english ? "WIDE SCREEN" : "TELA AMPLA", WIDE[v2_options.wide.load() % 3]); break;
     case 12: snprintf(output, capacity, "%s < %s >", english ? "SOUND" : "SOM", SOUND[v2_options.sound_mode.load() % 4]); break;
     case 13: snprintf(output, capacity, "%s < %3d%% >", english ? "MUSIC VOL" : "VOL MUSICA", v2_options.music_volume.load()); break;

@@ -49,6 +49,10 @@
                 "action": "add"
             },
             {
+                "path": "src/sdl/lvnx_tv_border.h",
+                "action": "add"
+            },
+            {
                 "path": "src/lvnx_rust_menu/Cargo.toml",
                 "action": "add"
             },
@@ -85,8 +89,8 @@
     "validation": {
         "nro_build": "PASS",
         "nro_command": "make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen",
-        "nro_sha256": "7B6F2F02A488E2F997423615872D136174E1D9F1771526A67757D68B15FC67D1",
-        "nro_size_bytes": 8934189,
+        "nro_sha256": "60699315A83168E5F96D577FEFB398FBDA260B8ED813532D3D1FA7E3021EA35",
+        "nro_size_bytes": 8995629,
         "combined_with": "title-menu-settings 1.1.2",
         "rust_compile": "PASS (cargo +nightly, target aarch64-nintendo-switch-freestanding, build-std core/compiler_builtins)",
         "host_layout_check": "PASS no build host headless: o layout do título desenha a tela preta abaixo da logo, '< ABA >' e a lista com a fonte 8x8 nativa; SETTINGS abre o menu e a página de senha não abre",
@@ -100,8 +104,8 @@
     ],
     "archive": {
         "filename": "lost-vikings-rust-topbar-1.8.1-20261219.zip",
-        "sha256": "9E396E2263A9C5F8728FA876D58E72F5CAE2128B05E3B4D64B26DC462B4E03F8",
-        "size_bytes": 76878,
+        "sha256": "E041E5B382A828BE0B8499F18158FE6DBE40B1F3B4D17AF722E7231E03C64713",
+        "size_bytes": 78977,
         "location": "local-downloads",
         "payload_manifest_verified": true
     }

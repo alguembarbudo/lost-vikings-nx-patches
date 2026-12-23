@@ -7,6 +7,7 @@
     "target_project_id": "alguembarbudo/lost-vikings-nx",
     "target_variant": "unified",
     "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "base_port_commit": "578ed08fb031e0ed34d59c8b2d770f51abd7f4e0",
     "required_capabilities": [],
     "files": [
         {
@@ -22,7 +23,7 @@
         {
             "path": "src/lvnx_rust_menu/src/lib.rs",
             "action": "add",
-            "sha256": "FD5E2F4C1C14416A78609B36BE39D7796268755DCEDD31378F3569DD6CDDF266"
+            "sha256": "565232F5B2716E0B0852294E3892748D0798C4E77CF81D91E04D8A827EA92D72"
         },
         {
             "path": "src/sdl/lvnx-rust-menu.enabled",
@@ -50,20 +51,24 @@
             "sha256": "81F9CB86781876DA24691B333C5A65C215D8AA85C9703FBCF97003E9695D078E"
         },
         {
+            "path": "src/sdl/lvnx_tv_border.h",
+            "action": "add",
+            "sha256": "E4ED469EF6985FD5E1F62A0E0AE367A18013AB299D09B8EFEE1A77D2F6B2AEFF"
+        },
+        {
             "path": "src/sdl/render_v2.cpp",
             "action": "replace",
-            "sha256": "E4C9E13781AF54193B7C6345EC734FA370044BA48491311BA537C5569F79607B"
+            "sha256": "0CA298B643A9C0F17DCE46E9C3A6620EDB1F41591816F1DDD7F5FA8B7ABE1010"
         },
         {
             "path": "src/sdl/v2_ui.cpp",
             "action": "replace",
-            "sha256": "C5203538F8FCB601B4380BDE4368A9F5A06D4AA97625BBE514ED3E58A85D7BD7"
+            "sha256": "F915D25E1BCEB6F27E844A4F8320803E2E8B15F29C99DB54EB6103383CDB9265"
         },
         {
             "path": "src/sdl/v2_ui.h",
             "action": "replace",
             "sha256": "C964BF7C6237006D325DE8AEE114C1721649E891388FAE0452DE84D04B83B754"
         }
-    ],
-    "base_port_commit": "578ed08fb031e0ed34d59c8b2d770f51abd7f4e0"
-}
+    ]
+}

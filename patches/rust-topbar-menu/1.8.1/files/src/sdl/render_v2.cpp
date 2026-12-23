@@ -1,4 +1,5 @@
 ﻿#include "v2_boot_trace.h"
+#include "lvnx_tv_border.h"   // BORDER = TV: the Blizzard Arcade Collection TV frame
 #include "v2_midi.h"   // UX stage 11: V2_MIDI_DUMP is written before the _exit paths
 #include "third_party/xbrz/xbrz.h"   // UX stage 11 tail: FILTER < XBRZ >
 extern "C" { void hqxInit(void); void hq2x_32(const uint32_t*, uint32_t*, int, int); void hq3x_32(const uint32_t*, uint32_t*, int, int); void hq4x_32(const uint32_t*, uint32_t*, int, int); }   // third_party/hqx: FILTER < HQX >
@@ -467,6 +468,33 @@ static void v2_present_shot(const SDL_Rect& dst, int filter, bool integer, int b
 }
 // the end of a present: the presenter's work since its latch (v2_vsync_latch_sleep sizes the
 // margin by it), the present itself, the display's vsync handed to the game
+// BORDER = TV: the Blizzard Arcade Collection TV frame behind the picture
+// (lvnx_tv_border.h, from ui.sprite IMG 8), plus an inset picture so the
+// frame shows around it.
+static SDL_Rect v2_tv_inset(SDL_Rect r) {
+    SDL_Rect o;
+    o.w = r.w * 84 / 100;
+    o.h = r.h * 80 / 100;
+    o.x = r.x + (r.w - o.w) / 2;
+    o.y = r.y + (r.h - o.h) / 2;
+    return o;
+}
+static void v2_tv_border_draw(void) {
+    static SDL_Texture* tex = nullptr;
+    if (!tex) {
+        tex = SDL_CreateTexture(myRenderer_v2, SDL_PIXELFORMAT_ARGB8888,
+                                SDL_TEXTUREACCESS_STATIC, kTvBorderW, kTvBorderH);
+        if (!tex) return;
+        static uint32_t pixels[kTvBorderW * kTvBorderH];
+        for (int y = 0; y < kTvBorderH; ++y)
+            for (int x = 0; x < kTvBorderW; ++x)
+                pixels[y * kTvBorderW + x] = 0xFF000000u | (kTvBorderPalette[kTvBorder[y][x]] & 0xFFFFFFu);
+        SDL_UpdateTexture(tex, NULL, pixels, kTvBorderW * (int)sizeof(uint32_t));
+        SDL_SetTextureBlendMode(tex, SDL_BLENDMODE_NONE);
+    }
+    SDL_RenderCopy(myRenderer_v2, tex, NULL, NULL);
+}
+
 static void v2_present_end(void) {
     if (g_latch_ticks) {
         const double w = (double)(SDL_GetPerformanceCounter() - g_latch_ticks) / (double)SDL_GetPerformanceFrequency() * 1000.0;
@@ -523,11 +551,13 @@ static void v2_present_frame(int H) {
     }
     int W = 0, Hout = 0; double s = 1.0;
     // the canvas: the frame's width x the 240-row raster (H is always SCREEN_HEIGHT_V2)
-    const SDL_Rect dst = v2_present_dst(PW, H, filter, integer, &W, &Hout, &s);
+    SDL_Rect dst = v2_present_dst(PW, H, filter, integer, &W, &Hout, &s);
+    if (border == 2) dst = v2_tv_inset(dst);   // TV: leave room for the frame
     SDL_Rect src = { 0, 0, PW, H };
     SDL_SetRenderDrawColor(myRenderer_v2, 0, 0, 0, 255);
     SDL_RenderClear(myRenderer_v2);
     if (border == 1) v2_glow_draw(myTexture_v2, &src, PW, H);   // GLOW: the canvas averaged down, over the whole output
+    if (border == 2) v2_tv_border_draw();                       // TV: the collection's TV frame behind the picture
     bool drawn = false;
     if (filter == 1) {
         int k = (int)s; if (k < s) k++; if (k < 1) k = 1; if (k > 8) k = 8;
@@ -835,10 +865,12 @@ static void v2_present_layers(const V2PresentLayers& L) {
     SDL_SetRenderTarget(myRenderer_v2, NULL);
     // the target to the window, where the flat frame would go
     int Wo = 0, Ho = 0; double s = 1.0;
-    const SDL_Rect dst = v2_present_dst(W, RENDER_HEIGHT_V2, filter, integer, &Wo, &Ho, &s);
+    SDL_Rect dst = v2_present_dst(W, RENDER_HEIGHT_V2, filter, integer, &Wo, &Ho, &s);
+    if (border == 2) dst = v2_tv_inset(dst);   // TV: leave room for the frame
     SDL_SetRenderDrawColor(myRenderer_v2, 0, 0, 0, 255);
     SDL_RenderClear(myRenderer_v2);
     if (border == 1) v2_glow_draw(g_kx_target, NULL, TW, TH);   // GLOW: the k x target averaged down, over the whole output
+    if (border == 2) v2_tv_border_draw();                       // TV: the collection's TV frame behind the picture
     SDL_RenderCopy(myRenderer_v2, g_kx_target, NULL, &dst);
     // the overlay: the 1x RGBA buffer cleared to transparent, the menu / STATS / toast drawn into
     // it (the boxes darken by alpha), stretched over the picture as the flat frame carries it —

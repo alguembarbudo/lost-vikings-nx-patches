@@ -37,7 +37,7 @@
     },
     "validation": {
         "standalone_compile": "PASS (v2_vm.cpp compila sem LVNX_RUST_MENU_PATCH; todo o código novo fica sob o define)",
-        "with_rust_menu_1_8_1_build": "PASS (make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen; NRO 8934189 bytes, SHA 7b6f2f02a488e2f997423615872d136174e1d9f1771526a67757d68b15fc67d1)",
+        "with_rust_menu_1_8_1_build": "PASS (make -j4 -f Makefile.switch NOGENCODE=1 switch-nogen; NRO 8995629 bytes, SHA 60699315a83168e5f96d577fefb398fbda260b8ed813532d3d1fa7e3021ea35)",
         "host_runtime": "PASS no build host headless (mingw/SDL2): SETTINGS abre o menu do port; a pagina de senha nao abre; NEW GAME segue para o nivel 0x2B; QUIT TO DOS mantem o fluxo nativo; sem travamento com a tecla segurada",
         "merge_with_local_multiplayer_1_1_0": "NÃO testado: os dois patches substituem src/sdl/v2_vm.cpp; o merge exige o limite MAX_LCS_CELLS elevado no Builder",
         "runtime_tested": false
@@ -51,8 +51,8 @@
     ],
     "archive": {
         "filename": "lost-vikings-title-menu-settings-1.1.2-20261219.zip",
-        "sha256": "33AFE6F01FB2DB43110E66A0F018768D9166C232754D13264BE52BE62FD2938F",
-        "size_bytes": 371284,
+        "sha256": "4719D5B5960328EB8E157A0BEC56C1413FDA70EA6A3E2B929A768CD5FD699707",
+        "size_bytes": 371285,
         "location": "local-downloads",
         "payload_manifest_verified": true
     }

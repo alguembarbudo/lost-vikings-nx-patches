@@ -377,7 +377,6 @@ pub extern "C" fn lvnx_rust_menu_render(width: i32, height: i32, _now_ms: u32,
     let tab_x = 0;
     let tab_y = 0;
     let tab_w = width;
-    let cell_w = tab_w / tc as i32;
 
     let panel_w = min(width - 16, 280);
     let panel_x = (width - panel_w) / 2;
@@ -395,42 +394,23 @@ pub extern "C" fn lvnx_rust_menu_render(width: i32, height: i32, _now_ms: u32,
     // Barra azul-metalica e destaque dourado.
     push_rect(&mut commands, &mut count, tab_x, tab_y, tab_w, 18, bar_color);
 
-    let active_x = tab_x + tab as i32 * cell_w;
-    push_rect(
-        &mut commands, &mut count,
-        active_x + 2, tab_y + 2, cell_w - 4, 13,
-        active_tab_color
-    );
-    push_rect(
-        &mut commands, &mut count,
-        active_x + 7, tab_y + 16, cell_w - 14, 2,
-        scaled_alpha((244, 190, 67, 255), opacity)
-    );
-
-    for index in 1..tc {
-        push_rect(
-            &mut commands, &mut count,
-            index as i32 * cell_w, tab_y + 4, 1, 10,
-            scaled_alpha((91, 126, 151, 210), opacity)
-        );
-    }
-
-    // Labels com fonte compacta 3x4.
+    // Labels with the compact font, laid out by their own width: the five tabs
+    // always fit, whatever the overlay's pixel width is.
+    let mut total = 0i32;
+    for index in 0..tc { total += tab_text(index, features).len() as i32 * 6 + 12; }
+    let mut tx = tab_x + (tab_w - total) / 2;
+    let active_color = if high_contrast { (0, 0, 0, 255) } else { (255, 246, 220, 255) };
     for index in 0..tc {
         let label = tab_text(index, features);
-        let label_width = label.len() as i32 * 6;
-        let x = tab_x + index as i32 * cell_w + (cell_w - label_width) / 2;
-        let active_color = if high_contrast {
-            (0, 0, 0, 255)
-        } else {
-            (255, 246, 220, 255)
-        };
-
-        push_text(
-            &mut commands, &mut count,
-            x, tab_y + 6, label,
-            if index == tab { active_color } else { normal_text_color }
-        );
+        let lw = label.len() as i32 * 6;
+        if index == tab {
+            push_rect(&mut commands, &mut count, tx - 2, tab_y + 2, lw + 8, 13, active_tab_color);
+            push_rect(&mut commands, &mut count, tx - 2, tab_y + 15, lw + 8, 2,
+                      scaled_alpha((244, 190, 67, 255), opacity));
+        }
+        push_text(&mut commands, &mut count, tx + 2, tab_y + 6, label,
+                  if index == tab { active_color } else { normal_text_color });
+        tx += lw + 12;
     }
 
     if expanded {

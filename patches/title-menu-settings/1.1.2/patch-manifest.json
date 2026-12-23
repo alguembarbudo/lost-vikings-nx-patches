@@ -7,6 +7,7 @@
     "target_project_id": "alguembarbudo/lost-vikings-nx",
     "target_variant": "unified",
     "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
+    "base_port_commit": "578ed08fb031e0ed34d59c8b2d770f51abd7f4e0",
     "required_capabilities": [],
     "files": [
         {
@@ -14,6 +15,5 @@
             "action": "replace",
             "sha256": "6ACFF64688A0067442070156EC07E6D6AC0FBC9531327C81680E31D38510AA4F"
         }
-    ],
-    "base_port_commit": "578ed08fb031e0ed34d59c8b2d770f51abd7f4e0"
-}
+    ]
+}
