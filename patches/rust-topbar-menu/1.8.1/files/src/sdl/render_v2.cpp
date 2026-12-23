@@ -907,7 +907,12 @@ void updateDraw_v2()
 
   // stableBuffer is now linear (y*344+x), no page offset needed.
   uint8_t* buf = myDrawInfo_v2->stableBuffer;
-  const int present_w = v2_present_w > 0 ? v2_present_w : SCREEN_WIDTH_V2;
+  // the split canvas is wider (or taller) than the published frame: use the
+  // composed width so the picture copy and the UI overlay cover all of it
+  extern int v2_smooth_last_w;
+  const int present_w = (v2_present_split_layout && v2_smooth_last_w > 0)
+      ? v2_smooth_last_w
+      : (v2_present_w > 0 ? v2_present_w : SCREEN_WIDTH_V2);
   const int present_h = v2_present_h > 0 ? v2_present_h : RENDER_HEIGHT_V2;
   const uint8_t* present_idx = v2_present_map_cur ? v2_present_map_cur : buf;
   const int present_stride = v2_present_map_cur ? present_w : RENDER_WIDTH_V2;
@@ -1189,7 +1194,9 @@ static void v2_pad_script_tick() {
     // must still reach the lines that close it
     static int last_frame = -1, stalled = 0;
     if (v2_dbg_pre_vm_iter != last_frame) { last_frame = v2_dbg_pre_vm_iter; stalled = 0; } else stalled++;
-    const int clock = v2_dbg_pre_vm_iter + stalled / 3;
+    // the script's frames are game frames: the presenter may spin far ahead of
+    // the game thread, so do not let its extra iterations advance the clock
+    const int clock = v2_dbg_pre_vm_iter;
     while (g_pad_script_pos < g_pad_script.size() && g_pad_script[g_pad_script_pos].frame <= clock) {
         const PadScriptLine& l = g_pad_script[g_pad_script_pos++];
         if (l.kind == 0) SDL_JoystickSetVirtualButton(g_pad_virtual, l.id, l.value ? SDL_PRESSED : SDL_RELEASED);
@@ -1539,3 +1546,4 @@ void render_init_v2(void* state)
   render_thread_v2.detach();
 #endif
 }
+

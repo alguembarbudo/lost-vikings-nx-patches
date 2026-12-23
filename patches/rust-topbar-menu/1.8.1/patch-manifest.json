@@ -23,12 +23,17 @@
         {
             "path": "src/lvnx_rust_menu/src/lib.rs",
             "action": "add",
-            "sha256": "565232F5B2716E0B0852294E3892748D0798C4E77CF81D91E04D8A827EA92D72"
+            "sha256": "2FD0D63BA34873640F9A00A11F7480F55AFFE72A9582E6BB70873EC48C271796"
         },
         {
             "path": "src/sdl/lvnx-rust-menu.enabled",
             "action": "add",
             "sha256": "B3B7781512ECD9994E828F8EA91A1372A18BDB33E13BE076B8E5DAD196F74A90"
+        },
+        {
+            "path": "src/sdl/lvnx_bac_font.h",
+            "action": "add",
+            "sha256": "17257B28F26E5C4555DDE64C271DC71C006457508F8AD7D5BCB101A8F7788B0B"
         },
         {
             "path": "src/sdl/lvnx_native_font.h",
@@ -58,17 +63,27 @@
         {
             "path": "src/sdl/render_v2.cpp",
             "action": "replace",
-            "sha256": "0CA298B643A9C0F17DCE46E9C3A6620EDB1F41591816F1DDD7F5FA8B7ABE1010"
+            "sha256": "558E6D727AE46D4D367AD14A2DBBD59B0799A759E488253443F408E22BC43CDE"
+        },
+        {
+            "path": "src/sdl/v2_render_funcs.cpp",
+            "action": "replace",
+            "sha256": "AED9066925CB4231F1BC36BAE4B4EADBF6E37937356A2575426D293E20AA1B2E"
+        },
+        {
+            "path": "src/sdl/v2_smooth.cpp",
+            "action": "replace",
+            "sha256": "10629E3659340BF06E7C6EED050A83775F1DB189E91F06B6029B55A60C40B15B"
         },
         {
             "path": "src/sdl/v2_ui.cpp",
             "action": "replace",
-            "sha256": "F915D25E1BCEB6F27E844A4F8320803E2E8B15F29C99DB54EB6103383CDB9265"
+            "sha256": "1253AE617AB2227400CAF46E53A31A9E1AD0A0BD95BBBAF61275F2D9D7316CED"
         },
         {
             "path": "src/sdl/v2_ui.h",
             "action": "replace",
-            "sha256": "C964BF7C6237006D325DE8AEE114C1721649E891388FAE0452DE84D04B83B754"
+            "sha256": "2BE1231AADCC4B95C38100E5D93ACAF25A6062347376AAA622075BDEE951C807"
         }
     ]
 }
