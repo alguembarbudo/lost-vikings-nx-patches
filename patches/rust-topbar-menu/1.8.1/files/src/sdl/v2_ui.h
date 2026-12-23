@@ -42,6 +42,7 @@ struct V2Options {
     std::atomic<int> menu_opacity{80}; // Rust menu opacity, 40..100 percent
     std::atomic<int> cursor_viking{0};        // viking cursor: 0 AUTO (the player driving the menu), 1 ERIK, 2 BALEOG, 3 OLAF, 4 FANG, 5 SCORCH
     std::atomic<bool> menu_pause{false};      // pause the game while the quick menu is open
+    std::atomic<int> menu_font{0};            // menu text face: 0 = the port's 5x7, 1 = the collection's pixel font
 };
 extern V2Options v2_options;
 void v2_options_ensure_loaded();        // cwd/v2_options.cfg, once

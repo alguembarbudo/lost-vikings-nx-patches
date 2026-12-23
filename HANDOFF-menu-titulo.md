@@ -278,3 +278,22 @@ devolve o controle. NEW GAME e QUIT TO DOS seguem 100% nativos.
   L2/R2 alteram a opção destacada (R2 clica quando não é ajustável); A clica;
   B volta. O SUBPIXEL só não mudava porque o id 21 estava fora da faixa de
   ações do menu no `lib.rs`.
+
+## Split 2P (23/12)
+
+- Corrigido no caminho do presenter:
+  - a segunda view é composta **sem a sobrescrita de tiles da página** (a página
+    só cobre a câmera do 1P; o tilemap do DS é a fonte correta além dela);
+  - a câmera do 2P é usada como fallback quando o snapshot anterior não tem
+    câmera válida (antes caía na viewport do 1P);
+  - o culling da lista de sprites (`v2_strip_record`) é desligado com o split
+    ativo (antes descartava tudo a mais de 64 px da janela do 1P);
+  - o HUD do split foi dimensionado por `V2_FB_MAX_W` (era 320x64 fixo e
+    estourava a memória com TELA AMPLA 16:9, views de 426 px, travando o jogo).
+- **Aberto**:
+  - a câmera do 2P ainda depende de `g_coop.p[1].cam_valid`, que o port só
+    levanta quando o 2P se mexe; parado, a view volta para a câmera do 1P;
+  - ao morrer, a seleção do viking ativo pode cair no mesmo viking do 2P
+    (o dono não é considerado), deixando o 1P sem controle até trocar o viking
+    do 2P. Ponto de partida: `v2_viking_death_scan_12e2d` e
+    `v2_pause_switch_viking` sem filtro de posse (`v2_coop_free`).

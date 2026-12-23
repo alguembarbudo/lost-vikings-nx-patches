@@ -84,7 +84,7 @@ fn item_count(tab: u32, features: u32) -> u32 {
         0 => 5, // The world options: parallax, scenes, SNES balance, game language, finale.
         1 => 8, // Video: smooth, filter, integer, border, wide, subpixel, motion, camera.
         2 => 4, // Sound mode, music/SFX volume, audio buffer.
-        3 => 6, // Pacing, UI language, contrast, menu opacity, viking cursor, pause in menu.
+        3 => 7, // Pacing, UI language, contrast, menu opacity, viking cursor, pause in menu, menu font.
         4 => {
             let mut count = 1;
             if features & FEATURE_EMULATORS != 0 { count += 1; }
@@ -140,6 +140,7 @@ fn option_id(tab: u32, row: u32, features: u32) -> u32 {
         (3, 3) => 25, // Menu opacity
         (3, 4) => 27, // Viking cursor: auto or one of the five characters
         (3, 5) => 28, // Pause the game while the quick menu is open
+        (3, 6) => 30, // Menu font: the port's 5x7 or the collection's pixel font
         _ => 0,
     }
 }

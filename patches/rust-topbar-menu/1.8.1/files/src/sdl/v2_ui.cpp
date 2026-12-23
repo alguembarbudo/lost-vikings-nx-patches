@@ -27,6 +27,7 @@
 #include "lvnx_native_font.h"   // the original DOS 8x8 UI font (title layout)
 #include "lvnx_title_marker.h"  // the title menu's viking-head cursor
 #include "lvnx_title_logo.h"    // the original logo for the title stage
+#include "lvnx_bac_font.h"      // the Blizzard Arcade Collection pixel font (MENU FONT = BAC)
 #ifdef LOST_VIKINGS_SWITCH
 extern "C" {
 #include <switch/applets/libapplet.h> // HOME-menu request for homebrew LibraryApplet mode
@@ -156,6 +157,7 @@ void v2_options_ensure_loaded() {
             else if (!strcmp(key, "menu_opacity")) v2_options.menu_opacity = (val >= 40 && val <= 100) ? val : 80;
             else if (!strcmp(key, "cursor_viking")) v2_options.cursor_viking = (val >= 0 && val <= 5) ? val : 0;   // AUTO / the 5 characters
             else if (!strcmp(key, "menu_pause")) v2_options.menu_pause = val != 0;   // pause the game while the quick menu is open
+            else if (!strcmp(key, "menu_font")) v2_options.menu_font = (val == 1) ? 1 : 0;   // 5x7 or the collection's font
         }
     }
     fclose(f);
@@ -188,6 +190,7 @@ void v2_options_save() {
     fprintf(f, "menu_opacity=%d\n", v2_options.menu_opacity.load());
     fprintf(f, "cursor_viking=%d\n", v2_options.cursor_viking.load());
     fprintf(f, "menu_pause=%d\n", (int)v2_options.menu_pause.load());
+    fprintf(f, "menu_font=%d\n", v2_options.menu_font.load());
     fprintf(f, "subpixel=%d\nmotion=%d\ncamera=%d\nframe_delay=%d\n", (int)v2_options.subpixel.load(), v2_options.motion.load(), v2_options.camera.load(), (int)v2_options.frame_delay.load());
     fprintf(f, "split_screen=%d\n", v2_options.split_screen.load());
     fprintf(f, "viking_keys=%d\n", (int)v2_options.viking_keys.load());
@@ -397,6 +400,26 @@ static void put_text_native(uint32_t* rgba, int w, int h, SDL_PixelFormat* fmt, 
                 rgba[py * w + px] = v == 2 ? body : shadow;
             }
         }
+    }
+}
+// The collection's own pixel font (MENU FONT = BAC): lvnx_bac_font.h carries
+// the glyphs 0x20..0xFF with their metrics from pixel.font.
+static void put_text_bac(uint32_t* rgba, int w, int h, int x, int y, const char* s, uint32_t color) {
+    if (!rgba || !s) return;
+    for (; *s; ++s) {
+        const unsigned ch = (unsigned char)*s;
+        if (ch < (unsigned)kBacFirst || ch > (unsigned)kBacLast) { x += 8; continue; }
+        const BacGlyph& g = kBacGlyphs[ch - kBacFirst];
+        for (int row = 0; row < g.h; ++row) {
+            const uint16_t bits = g.rows[row];
+            for (int col = 0; col < g.w; ++col) {
+                if (!(bits & (1u << col))) continue;
+                const int px = x + g.dx + col, py = y + g.dy + row;
+                if (px < 0 || px >= w || py < 0 || py >= h) continue;
+                rgba[py * w + px] = color;
+            }
+        }
+        x += g.adv;
     }
 }
 static void darken_box(uint32_t* rgba, int w, int h, SDL_PixelFormat* fmt, int x0, int y0, int bw, int bh) {
@@ -1252,6 +1275,7 @@ static void lvnx_rust_menu_adjust_option(uint32_t id, int dir) {
                                     : v2_options.menu_opacity.load() + 10 * up; break;
     case 27: v2_options.cursor_viking = (v2_options.cursor_viking.load() + up + 6) % 6; break;
     case 28: v2_options.menu_pause = !v2_options.menu_pause.load(); break;
+    case 30: v2_options.menu_font = v2_options.menu_font.load() == 1 ? 0 : 1; break;
     case 29: g_quick_slot = (g_quick_slot.load() % 9) + 1; break;
     default: return;
     }
@@ -1317,6 +1341,13 @@ extern "C" uint32_t lvnx_rust_menu_option_text(uint32_t id, uint32_t english, ch
         break;
     }
     case 28: snprintf(output, capacity, "%s [%s]", english ? "PAUSE IN MENU" : "PAUSA NO MENU", v2_options.menu_pause.load() ? on : off); break;
+    case 30: {
+        static const char* const EN[2] = { "PORT 5X7", "ARCADE" };
+        static const char* const PT[2] = { "PORT 5X7", "ARCADE" };
+        const int f = v2_options.menu_font.load() == 1 ? 1 : 0;
+        snprintf(output, capacity, "%s < %s >", english ? "MENU FONT" : "FONTE MENU", english ? EN[f] : PT[f]);
+        break;
+    }
     case 29: snprintf(output, capacity, "%s < %d >", english ? "STATE SLOT" : "SLOT DE ESTADO", g_quick_slot.load()); break;
     default: snprintf(output, capacity, "OPTION UNAVAILABLE"); break;
     }
@@ -2157,6 +2188,7 @@ bool v2_ui_draw(uint32_t* rgba, int w, int h, SDL_PixelFormat* fmt, bool transpa
             } else if (command.kind == 1u) {
                 const uint32_t color = SDL_MapRGBA(fmt, command.r, command.g, command.b, command.a);
                 if (title_layout) put_text_native(rgba, w, h, fmt, command.x, command.y, command.text, color);
+                else if (v2_options.menu_font.load() == 1) put_text_bac(rgba, w, h, command.x, command.y, command.text, color);
                 else put_text_compact(rgba, w, h, fmt, command.x, command.y, command.text, color);
             } else if (command.kind == 2u) {
                 put_title_marker(rgba, w, h, fmt, command.x, command.y);

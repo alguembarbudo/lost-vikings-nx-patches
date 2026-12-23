@@ -74,8 +74,25 @@ shaders, arte do museu, minimapa, idiomas, ROMs) sem quebrar o jogo original.
     e seguem sem uso.
 - **M2 (próximo)**: identificar a borda final da "TV" da collection e integrá-la
   na opção BORDA do port (hoje PRETA/BRILHO), escalando para 320x240.
-- **M3**: fontes `.font` (ou manter a fonte nativa 8x8 e usar a collection só
-  como referência).
+- **M3 (em andamento)**: as `.font` também são RIFF `FONT`: chunk `chrs`
+  (cabeçalho de 20 bytes `[u32 0x4000 códigos][u32 0][u32 0x1022 glifos]
+  [u32 célula w=12][u32 célula h=10]`) + `LIST IMGS` com o atlas LZ4/RGBA
+  (branco sobre alpha).
+  O `chrs` fecha exatamente: 20 + 131.072 (cmap: 16.384 códigos × 8 bytes) +
+  82.600 (4.130 glifos × 20 bytes) = 213.692 bytes.
+  Tabela de glifos decodificada (20 B):
+  `[u32 id][u16 atlas_x][u16 atlas_y][u16 largura][u16 altura][i16 dx][i16 dy][u16 avanço][u16]`.
+  O `pixel.font` rendeu um atlas 1024x512 com milhares de glifos (latim,
+  cirílico, CJK...).
+  **Descoberta**: renderizando os glifos a partir de (atlas_x, atlas_y) eles
+  aparecem na ordem dos códigos ASCII e, mais que isso, o índice do glifo É o
+  code point Unicode para toda a faixa coberta (0..4129: ASCII, Latin-1 com
+  acentos, grego, cirílico, ...; verificado até 0xFF). O cmap de 16.384 x 8
+  bytes serve só para os códigos acima dessa faixa (CJK etc.).
+  **Falta**: a semântica do cmap - ele é esparso (6.740 entradas não nulas) com
+  valores empacotados (ex.: `0xD243800A`, `0x19F88011`) que parecem uma tabela
+  de hash (chave/valor com bit de flag no valor). Sem o hash exato (no
+  `client.exe`) os glifos CJK do atlas não são alcançáveis por código.
 - **M4**: galeria do museu no menu SOBRE (precisa decoder de JPG; começar
   pelos PNGs).
 - **M5**: shaders/CRT - avaliar se faz sentido no renderizador SDL2.
