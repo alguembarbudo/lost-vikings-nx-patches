@@ -26,8 +26,8 @@ O gerador PowerShell v7.2 original permanece preservado em `generator/`.
 
 - ID: `rust-topbar-menu`
 - Versão: `1.8.1`
-- ZIP local: `lost-vikings-rust-topbar-1.8.1-20261219.zip`
-- ZIP SHA-256: `41D8802136E34C1B4E24BB82676D9C75D9BAAFD04BDDA85B67EC950D83D98D8C`
+- ZIP anterior: `lost-vikings-rust-topbar-1.8.1-20261219.zip`
+- Estado do ZIP: regeneração pendente; o SHA antigo não corresponde ao manifesto v2 com `base_sha256`.
 
 Quando o menu é aberto no menu do título, ele desenha o layout de título: a logo original continua sendo desenhada pelo jogo, o fundo fica preto abaixo dela, o cabeçalho mostra só a aba aberta como `< JOGO >` (L/R troca) e as opções aparecem embaixo com a fonte 8x8 original do jogo (`src/sdl/lvnx_native_font.h`, gerada do chunk 2 do DATA.DAT por `generator/gen_native_font.py`). O cursor é a cabeça do viking original, com três variantes (Erik, Baleog e Olaf em `src/sdl/lvnx_title_marker.h`): a cabeça mostrada é a do jogador que está usando o menu. Esquerda/direita alteram a opção selecionada quando ela é ajustável (itens só clicáveis continuam trocando de aba). A aba JOGO no modo título mostra só as 6 opções (sem CONTINUAR/REINICIAR FASE) e B/L2 fecha em um toque. O layout é decidido por `v2_ui_title_screen_active` (nível 0x26 do título), então não aparece sobre uma fase. Traz também a opção `CURSOR INVENTARIO < ORIGINAL | MOUSE >` (aba SISTEMA): no modo MOUSE o analógico direito move um ponteiro livre no inventário, desenhado com a cabeça do viking, e a seleção do jogo persegue o ponteiro. Sem o `title-menu-settings` o menu é idêntico à 1.7.0. Compilada e linkada com `title-menu-settings` 1.1.2 (NRO `60699315…021EA35`, 8.921.901 bytes).
 
@@ -99,15 +99,17 @@ Carrega somente `default.gb`, sem fallback Mario/toast e sem exigir o sentinel n
 
 Requer as capacidades `sameboy` e `mgba`.
 
-### Multiplayer local — co-op 2-3 jogadores + hot-join
+### Multiplayer local 1.2.0 — co-op 2-3 jogadores + hot-join
 
 - ID: `local-multiplayer`
-- Versão: `1.0.0`
+- Versão: `1.2.0`
 - Projeto: `alguembarbudo/lost-vikings-nx`
 - Variante: `unified`
-- Base SHA-256: `9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8`
-- ZIP local: `lost-vikings-local-multiplayer-1.1.0-20261218.zip`
-- ZIP SHA-256: `C2069EE7F2B1BE193ED5C73FD392C3D9E44B0B1ABDD5BBF46893A53F88736A88`
+- Base port commit: `578ed08fb031e0ed34d59c8b2d770f51abd7f4e0`
+- Base de `src/sdl/v2_ui.cpp`: `398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D`
+- ZIP: regeneração pendente pelo script `New-LostVikingsNXPatchZips.ps1`.
+
+Co-op local 2-3 jogadores com hot-join, split-screen de 2 jogadores e contagem ajustável durante a partida. O payload 1.2.0 foi validado em build host e NRO Switch junto do Menu Rust 1.8.1 e SETTINGS 1.1.2; oito conflitos foram resolvidos manualmente no merge integrado (sete em `v2_ui.cpp`, um em `v2_ui.h`). Runtime em Switch/Eden permanece pendente.
 
 ### Menu do título — SETTINGS abre o menu do port
 
@@ -116,8 +118,8 @@ Requer as capacidades `sameboy` e `mgba`.
 - Projeto: `alguembarbudo/lost-vikings-nx`
 - Variante: `unified`
 - Base SHA-256: `9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8`
-- ZIP local: `lost-vikings-title-menu-settings-1.1.2-20261219.zip`
-- ZIP SHA-256: `11589C006A24695DF9F34BAA25A41454781A1541A140AB3F3BAA38E564670F8C`
+- ZIP anterior: `lost-vikings-title-menu-settings-1.1.2-20261219.zip`
+- Estado do ZIP: regeneração pendente; o SHA antigo não corresponde ao manifesto v2 com `base_sha256`.
 
 Renomeia `PASSWORD` para `SETTINGS` no menu nativo do título (em memória, mesmos 8 bytes) e redireciona a seleção de `SETTINGS` para o menu do port em vez da página de senha. A interceptação é no ponto real: o menu do título é o nível `0x26`, com o cursor em `DS:0x794` (Y 8.8: `0x8C00`/`0x9C00`/`0xAC00`) e os itens nas linhas `0x0E/0x10/0x12` do grid em `DS:0x956C`. O `RETURN` sobre `SETTINGS` é retirado dos dois canais (`[28C]` e bit `0x8000`) e o menu abre; enquanto aberto, o script nativo não recebe input. A 1.1.2 marca o nível `0x26` como "tela do título" (`native_title`), o que liga o layout de título do `rust-topbar-menu` 1.8.1, e publica a posição do slot selecionado do inventário (para o cursor MOUSE). Validado no build host headless e no NRO Switch (`7B6F2F02…B15FC67D1`, 8.921.901 bytes, combinado com o menu Rust 1.8.1). A 1.0.3 fica como fallback. Runtime no Switch/Eden pendente.
 
