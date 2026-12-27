@@ -137,6 +137,8 @@ Os patches de distribuição atuais usam a variante `unified` do projeto `alguem
 - **Schema v2:** registra `base_port_commit` e um `base_sha256` para cada operação `replace`. O Builder compara o commit quando a origem o declara; quando o commit não está disponível, compara os hashes dos arquivos que serão substituídos. Uma operação `add` só é válida quando o destino ainda não existe.
 - `base_source_manifest_sha256` permanece como metadado de proveniência no schema v2, mas não substitui as pré-condições por arquivo.
 
+**Distribuição:** a atualização dos manifestos v2 ainda não atualiza automaticamente os ZIPs locais. Os registros atuais estão marcados com `archive.refresh_required: true` e `payload_manifest_verified: false`. Não importe os ZIPs antigos com o Builder que implementa as novas pré-condições; regenere-os a partir dos payloads e manifestos desta branch e atualize o SHA-256/tamanho do arquivo final.
+
 ### Combinação dos patches atuais
 
 Os três pacotes atuais foram preparados sobre a mesma família de origem-base. O catálogo registra a seguinte pré-condição para `src/sdl/v2_ui.cpp` nos patches Multiplayer 1.2.0 e Menu Rust 1.8.1:
