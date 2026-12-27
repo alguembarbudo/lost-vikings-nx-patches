@@ -3,7 +3,7 @@
     "patch_id": "rust-topbar-menu",
     "version": "1.8.1",
     "display_name": "Menu Rust · Interface Viking 16-bit",
-    "status": "nro-built-and-linked-locally-with-title-menu-settings-1.1.2; eden-runtime-pending",
+    "status": "schema-v2-file-base-hashes-added; archive-refresh-required",
     "target_project_id": "alguembarbudo/lost-vikings-nx",
     "target_variant": "unified",
     "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
@@ -109,6 +109,7 @@
         "sha256": "41D8802136E34C1B4E24BB82676D9C75D9BAAFD04BDDA85B67EC950D83D98D8C",
         "size_bytes": 160513,
         "location": "local-downloads",
-        "payload_manifest_verified": true
+        "payload_manifest_verified": false,
+        "refresh_required": true
     }
 }
