@@ -3,7 +3,7 @@
     "patch_id": "title-menu-settings",
     "version": "1.1.2",
     "display_name": "Menu do título · SETTINGS abre o menu do port",
-    "status": "standalone-applicable; host-validated; nro-built-and-linked-locally; eden-runtime-pending",
+    "status": "schema-v2-file-base-hashes-added; archive-refresh-required",
     "target_project_id": "alguembarbudo/lost-vikings-nx",
     "target_variant": "unified",
     "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
@@ -54,6 +54,7 @@
         "sha256": "11589C006A24695DF9F34BAA25A41454781A1541A140AB3F3BAA38E564670F8C",
         "size_bytes": 371285,
         "location": "local-downloads",
-        "payload_manifest_verified": true
+        "payload_manifest_verified": false,
+        "refresh_required": true
     }
 }
