@@ -14,27 +14,32 @@
         {
             "path": "src/sdl/v2_coop.cpp",
             "action": "replace",
-            "sha256": "6879c276f420d6a0dc3dd9cb58fcaa444e9df74288705b1172746eb5a32cf521"
+            "sha256": "6879c276f420d6a0dc3dd9cb58fcaa444e9df74288705b1172746eb5a32cf521",
+            "base_sha256": "D7468CBDAA4803EAA63E172156AB22200A6340C93C44ED3746CE4D85DAAB5E01"
         },
         {
             "path": "src/sdl/v2_coop.h",
             "action": "replace",
-            "sha256": "702c6ad794ec3a2bef3f10a5bf8ed3a3626c78c5652ba58900b9bf9f27e7ca28"
+            "sha256": "702c6ad794ec3a2bef3f10a5bf8ed3a3626c78c5652ba58900b9bf9f27e7ca28",
+            "base_sha256": "D1BA2BB12918730F7DE05CCF539B15D06294CE1C6FF8ABB5B0EAE15E0C3654D7"
         },
         {
             "path": "src/sdl/v2_ui.cpp",
             "action": "replace",
-            "sha256": "6a6c7747e06f8786561aed3c086ba31f3f1ed2c7923da82d7dbbe23ca75e85ea"
+            "sha256": "6a6c7747e06f8786561aed3c086ba31f3f1ed2c7923da82d7dbbe23ca75e85ea",
+            "base_sha256": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D"
         },
         {
             "path": "src/sdl/v2_ui.h",
             "action": "replace",
-            "sha256": "c72a8bc439c9ef6738f02381e97dc033866ff5611a51ad6f64b08d0d3042e827"
+            "sha256": "c72a8bc439c9ef6738f02381e97dc033866ff5611a51ad6f64b08d0d3042e827",
+            "base_sha256": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38"
         },
         {
             "path": "src/sdl/v2_vm.cpp",
             "action": "replace",
-            "sha256": "cd3612398747f71a1df492cb1816b5d646278bacf7353876a1f5caa9018ff72c"
+            "sha256": "cd3612398747f71a1df492cb1816b5d646278bacf7353876a1f5caa9018ff72c",
+            "base_sha256": "09ED436633DF357A2B3CE51D9A7722D99C3F7B252190B48CFC07F6BB90868145"
         },
         {
             "path": "src/sdl/lvnx-multiplayer.enabled",
