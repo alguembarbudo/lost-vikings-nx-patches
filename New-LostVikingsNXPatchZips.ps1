@@ -103,7 +103,10 @@ $results = foreach ($item in $patches) {
     try {
         New-Item -ItemType Directory -Path $stage -Force | Out-Null
         Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $stage "patch-manifest.json")
-        Copy-Item -LiteralPath $payloadRoot -Destination $stage -Recurse
+        $stageFiles = Join-Path $stage "files"
+        New-Item -ItemType Directory -Path $stageFiles -Force | Out-Null
+        Get-ChildItem -LiteralPath $payloadRoot -Force |
+            Copy-Item -Destination $stageFiles -Recurse -Force
 
         if (Test-Path -LiteralPath $zipPath) {
             Remove-Item -LiteralPath $zipPath -Force
