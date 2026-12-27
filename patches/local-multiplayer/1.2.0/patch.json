@@ -3,7 +3,7 @@
     "patch_id": "local-multiplayer",
     "version": "1.2.0",
     "display_name": "Multiplayer local · Co-op 2-3 jogadores + hot-join",
-    "status": "merged-with-rust-topbar-menu-1.8.1-and-title-menu-settings-1.1.2; nro-built-locally; eden-runtime-pending",
+    "status": "schema-v2-file-base-hashes-added; archive-refresh-required",
     "target_project_id": "alguembarbudo/lost-vikings-nx",
     "target_variant": "unified",
     "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
@@ -74,6 +74,7 @@
         "sha256": "D968625B076DB58435877E8C8F8E3F85D8C9C2F4476FE13A488730B6588206E9",
         "size_bytes": 409383,
         "location": "builder-patches",
-        "payload_manifest_verified": true
+        "payload_manifest_verified": false,
+        "refresh_required": true
     }
 }

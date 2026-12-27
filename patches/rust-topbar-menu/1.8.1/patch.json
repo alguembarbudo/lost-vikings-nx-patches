@@ -3,14 +3,16 @@
     "patch_id": "rust-topbar-menu",
     "version": "1.8.1",
     "display_name": "Menu Rust · Interface Viking 16-bit",
-    "status": "nro-built-and-linked-locally-with-title-menu-settings-1.1.2; eden-runtime-pending",
+    "status": "schema-v2-file-base-hashes-added; archive-refresh-required",
     "target_project_id": "alguembarbudo/lost-vikings-nx",
     "target_variant": "unified",
     "base_source_manifest_sha256": "9FDA289176AD3A88BF0335D16C7DE40E0B518DDED2DCEA68EF1052095C567FE8",
     "base_files": {
         "src/sdl/v2_ui.cpp": "398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D",
         "src/sdl/v2_ui.h": "FA2300722F79CFAC0199419D6695DC8473ACFD169A6F227E5680966780A01B38",
-        "src/sdl/render_v2.cpp": "B6608903EB314CA1DA63538B5FD7F51714619CC103B97D334E67A07CD57D58CB"
+        "src/sdl/render_v2.cpp": "B6608903EB314CA1DA63538B5FD7F51714619CC103B97D334E67A07CD57D58CB",
+        "src/sdl/v2_render_funcs.cpp": "B8426EC56DDDDF849C42256EE92B075F6493161CB8A60809BEF586E3BDAB4F7E",
+        "src/sdl/v2_smooth.cpp": "A9954D2BE4A1E8DB365906DA07D916E3F1254AC327286F4E93F184BD7FBC1658"
     },
     "generated_payload": {
         "patch_id": "rust-topbar-menu",
@@ -107,6 +109,7 @@
         "sha256": "41D8802136E34C1B4E24BB82676D9C75D9BAAFD04BDDA85B67EC950D83D98D8C",
         "size_bytes": 160513,
         "location": "local-downloads",
-        "payload_manifest_verified": true
+        "payload_manifest_verified": false,
+        "refresh_required": true
     }
 }
