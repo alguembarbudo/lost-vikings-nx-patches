@@ -129,12 +129,29 @@ A 1.0.0 (`3E203FE1…EA4F660`) foi compilada com sucesso junto do menu Rust 1.2.
 
 ## Compatibilidade
 
-Os dois patches substituem `src/sdl/v2_ui.cpp`, mas possuem variantes e manifestos-base diferentes.
+Os patches de distribuição atuais usam a variante `unified` do projeto `alguembarbudo/lost-vikings-nx`.
 
-- `rust-topbar-menu`: `unified`
-- `sameboy-default-gb-silent`: `private`
+### Contrato dos manifestos
 
-Não combinar nem aplicar sequencialmente sem uma versão integrada e uma estratégia explícita de compatibilidade.
+- **Schema v1:** mantém a regra legada de igualdade exata do SHA-256 de `source-manifest.json`.
+- **Schema v2:** registra `base_port_commit` e um `base_sha256` para cada operação `replace`. O Builder compara o commit quando a origem o declara; quando o commit não está disponível, compara os hashes dos arquivos que serão substituídos. Uma operação `add` só é válida quando o destino ainda não existe.
+- `base_source_manifest_sha256` permanece como metadado de proveniência no schema v2, mas não substitui as pré-condições por arquivo.
+
+### Combinação dos patches atuais
+
+Os três pacotes atuais foram preparados sobre a mesma família de origem-base. O catálogo registra a seguinte pré-condição para `src/sdl/v2_ui.cpp` nos patches Multiplayer 1.2.0 e Menu Rust 1.8.1:
+
+`398F0F0B0667158D8302AC474B9E837E9EA982668C18099AB5C0A414BE09B12D`.
+
+A origem enviada para diagnóstico nesta rodada contém outro conteúdo para esse arquivo:
+
+`2632B4DDA46F7EDED3AD03675437AF4A5EE95D3F038655C935B59A603C2CCFAD`.
+
+Por isso, Multiplayer 1.2.0 e Menu Rust 1.8.1 não podem ser aplicados a essa origem até que `v2_ui.cpp` seja rebased e os respectivos payloads sejam reconstruídos. O Builder deve mostrar o conflito, não ignorá-lo.
+
+O patch SETTINGS 1.1.2 substitui `src/sdl/v2_vm.cpp`, cujo hash-base corresponde ao arquivo da origem enviada. A combinação com os demais patches continua sujeita à verificação de sobreposição feita pelo Builder.
+
+Mesmo quando os arquivos-base coincidem, patches que alteram o mesmo arquivo só podem ser combinados se as edições puderem ser mescladas sem sobreposição. Conflitos devem ser resolvidos no payload integrado e registrados no catálogo.
 
 ## Convenções
 
