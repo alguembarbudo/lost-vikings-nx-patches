@@ -139,6 +139,14 @@ Os patches de distribuição atuais usam a variante `unified` do projeto `alguem
 
 **Distribuição:** a atualização dos manifestos v2 ainda não atualiza automaticamente os ZIPs locais. Os registros atuais estão marcados com `archive.refresh_required: true` e `payload_manifest_verified: false`. Não importe os ZIPs antigos com o Builder que implementa as novas pré-condições; regenere-os a partir dos payloads e manifestos desta branch e atualize o SHA-256/tamanho do arquivo final.
 
+Com PowerShell 7 na raiz deste repositório, regenere e valide os três ZIPs:
+
+```powershell
+pwsh -File .\New-LostVikingsNXPatchZips.ps1 -OutputDirectory .\dist -UpdateCatalog
+```
+
+O script confere o SHA-256 de cada payload contra `patch-manifest.json`, empacota somente o manifesto e a pasta `files/`, reabre os ZIPs para validar o conteúdo e, com `-UpdateCatalog`, atualiza o SHA-256, tamanho e estado de verificação em cada `patch.json`.
+
 ### Combinação dos patches atuais
 
 Os três pacotes atuais foram preparados sobre a mesma família de origem-base. O catálogo registra a seguinte pré-condição para `src/sdl/v2_ui.cpp` nos patches Multiplayer 1.2.0 e Menu Rust 1.8.1:
